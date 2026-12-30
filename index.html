@@ -280,6 +280,17 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
 #langsel{border:1.5px solid color-mix(in srgb,var(--brand) 35%,var(--border));background:var(--card);color:var(--text);font-weight:700;font-size:13.5px;padding:8px 10px;border-radius:99px;cursor:pointer;box-shadow:0 6px 16px rgba(80,40,160,.1)}
 @media(max-width:760px){.nav{justify-content:center;text-align:center}.nav nav{margin-inline-start:0;justify-content:center}.logo .word{font-size:20px}}
 .pageh{font-family:'Poppins',sans-serif;font-size:clamp(30px,5vw,44px);font-weight:900;margin:0}
+
+/* Header one-line fix (Ali, 30 Dec) */
+.nav{max-width:1320px;flex-wrap:nowrap;gap:10px;padding:10px 16px}
+.logo{flex:none;gap:10px}
+.logo .word{line-height:1.15;white-space:nowrap}
+.logo .word small{margin-top:3px;line-height:1.2;white-space:nowrap}
+.nav nav{flex-wrap:nowrap;gap:2px}
+.nav nav a{padding:8px 10px;font-size:14px;white-space:nowrap}
+.iconbtn{white-space:nowrap;padding:8px 12px;font-size:13px;flex:none}
+#langsel{max-width:118px}
+@media(max-width:1080px){.nav{flex-wrap:wrap;justify-content:center}.nav nav{margin-inline-start:0;flex-wrap:wrap;justify-content:center}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Temp Mail — Free Disposable Temporary Email","applicationCategory":"UtilitiesApplication","operatingSystem":"Web, Android, Windows","url":"https://tempmailnow.github.io/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free disposable temporary email with human-name addresses, real OTP inbox, auto-change every 10 minutes, two free domains, 22 languages, no history.","featureList":"Instant address, OTP inbox, verification links, auto-change 10 minutes, Random/Change/Delete, QR code, 10 Minute Mail, 22 languages, mobile app, PC software, dark mode, no history"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://tempmailnow.github.io/#website", "url": "https://tempmailnow.github.io/", "name": "Temp Mail", "alternateName": "Temp Mail \u2014 Free Disposable Temporary Email", "inLanguage": "en", "publisher": {"@id": "https://tempmailnow.github.io/#org"}}, {"@type": "Organization", "@id": "https://tempmailnow.github.io/#org", "name": "Temp Mail", "url": "https://tempmailnow.github.io/", "logo": "https://tempmailnow.github.io/images/og-default.png", "sameAs": ["https://github.com/tempmailnow/tempmailnow.github.io"]}]}</script>
