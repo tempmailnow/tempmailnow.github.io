@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Temp Mail – Free Disposable Temporary Email Address</title>
+<meta name="description" content="Temp Mail gives you a free disposable temporary email address instantly. No registration. Receive OTP codes and verification emails, copy your address in one tap, auto-changes every 10 minutes.">
+<meta name="keywords" content="temp mail, temporary email, disposable email, fake email, 10 minute mail, temp email generator, free temporary email">
+<meta property="og:title" content="Temp Mail – Free Disposable Temporary Email">
+<meta property="og:description" content="Get a free temporary email address instantly. No sign-up. Receive OTP and verification emails safely.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%236d28d9'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>T</text></svg>">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--bg:#f4f2fb;--card:#fff;--text:#1b1633;--muted:#6b6584;--brand:#6d28d9;--brand2:#9333ea;--accent:#06b6d4;--border:#e6e1f5;--ok:#16a34a;--shadow:0 10px 40px rgba(80,40,160,.12)}
+body.dark{--bg:#0f0c1d;--card:#1b1730;--text:#f1eefc;--muted:#a49ec2;--border:#2e2850;--shadow:0 10px 40px rgba(0,0,0,.5)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--text);transition:.3s}
+a{color:var(--brand);text-decoration:none}
+header{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:1px solid var(--border)}
+.nav{max-width:1100px;margin:auto;display:flex;align-items:center;gap:18px;padding:12px 16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800}
+.logo .mark{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--brand),var(--accent));color:#fff;display:grid;place-items:center;font-size:22px}
+.logo span{color:var(--brand)}
+.nav nav{display:flex;gap:16px;margin-inline-start:auto;flex-wrap:wrap}
+.nav nav a{color:var(--text);font-weight:600;font-size:15px}
+.iconbtn{background:none;border:1px solid var(--border);border-radius:10px;padding:7px 12px;cursor:pointer;color:var(--text);font-weight:700}
+main{max-width:1100px;margin:auto;padding:26px 16px 60px}
+.hero{text-align:center;padding:26px 10px 8px}
+.hero h1{font-size:clamp(28px,5vw,46px);line-height:1.15}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--brand),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);margin-top:10px;font-size:17px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);padding:24px;margin-top:22px}
+.addrlabel{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center}
+.addrrow{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;justify-content:center}
+#addr{flex:1;min-width:260px;font-size:clamp(17px,3.4vw,24px);font-weight:800;text-align:center;padding:16px;border:2px dashed var(--brand);border-radius:14px;background:var(--bg);word-break:break-all}
+.btn{border:none;cursor:pointer;border-radius:12px;padding:14px 20px;font-size:15px;font-weight:700;transition:.2s}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff}
+.btn-ghost{background:var(--bg);color:var(--text);border:1px solid var(--border)}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.countdown{text-align:center;margin-top:16px;color:var(--muted);font-weight:600}
+.countdown b{color:var(--brand);font-size:19px;font-variant-numeric:tabular-nums}
+.bar{height:8px;background:var(--border);border-radius:99px;margin:10px auto 0;max-width:520px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--accent));border-radius:99px;transition:width 1s linear}
+.notice{margin-top:16px;background:#fef9c3;color:#854d0e;border:1px solid #fde68a;border-radius:12px;padding:12px 16px;font-size:14px;text-align:center}
+body.dark .notice{background:#3a2f10;color:#fde68a;border-color:#6b5518}
+.inboxhead{display:flex;align-items:center;gap:10px}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--ok);animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(22,163,74,.5)}100%{box-shadow:0 0 0 10px rgba(22,163,74,0)}}
+.inboxhead h2{font-size:20px}
+.inboxhead .btn{margin-inline-start:auto;padding:9px 16px}
+.empty{text-align:center;color:var(--muted);padding:38px 10px}
+.empty .big{font-size:52px}
+.msg{border:1px solid var(--border);border-radius:14px;padding:16px;margin-top:12px;cursor:pointer}
+.msg:hover{border-color:var(--brand)}
+.msg .from{font-weight:800}
+.msg .subj{color:var(--muted);margin-top:3px}
+.msg .body{display:none;margin-top:12px;white-space:pre-wrap;line-height:1.6;border-top:1px solid var(--border);padding-top:12px}
+.msg.open .body{display:block}
+.adslot{margin-top:22px;border:2px dashed var(--border);border-radius:16px;padding:26px;text-align:center;color:var(--muted);font-size:13px;letter-spacing:.15em;text-transform:uppercase}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:22px}
+.feat{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px}
+.feat .ic{font-size:34px}
+.feat h3{margin:10px 0 6px}
+.feat p{color:var(--muted);line-height:1.6;font-size:15px}
+.article{line-height:1.85;color:var(--text)}
+.article h2{margin:22px 0 8px}
+.article p{margin:10px 0;color:var(--muted)}
+.article li{margin-inline-start:22px;color:var(--muted)}
+dialog{border:none;border-radius:18px;padding:0;max-width:440px;width:92vw;background:var(--card);color:var(--text);box-shadow:var(--shadow)}
+dialog::backdrop{background:rgba(10,5,30,.55)}
+.dlg{padding:24px}
+.dlg h3{font-size:20px;margin-bottom:14px}
+.dlg input,.dlg select,.dlg textarea{width:100%;padding:13px;border:1px solid var(--border);border-radius:11px;background:var(--bg);color:var(--text);font-size:15px;margin-top:8px}
+.hist-item{display:flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:12px;padding:11px 13px;margin-top:9px;word-break:break-all}
+.hist-item .use{margin-inline-start:auto;flex-shrink:0}
+.badge{background:var(--ok);color:#fff;font-size:11px;font-weight:800;border-radius:99px;padding:3px 9px}
+.smallbtn{border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:9px;padding:7px 12px;cursor:pointer;font-weight:700}
+#qrcode{display:grid;place-items:center;padding:10px}
+#qrcode img,#qrcode canvas{background:#fff;padding:10px;border-radius:12px}
+footer{border-top:1px solid var(--border);background:var(--card);padding:30px 16px;text-align:center;color:var(--muted)}
+footer nav{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:#17122b;color:#fff;padding:13px 24px;border-radius:99px;font-weight:700;transition:.35s;z-index:99;opacity:0}
+#toast.show{transform:translateX(-50%);opacity:1}
+#cookie{position:fixed;bottom:16px;inset-inline:16px;max-width:640px;margin:auto;background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow);border-radius:16px;padding:16px;display:none;gap:12px;align-items:center;z-index:60;font-size:14px}
+.page{display:none}.page.active{display:block}
+[dir=rtl] .article li{margin-inline-start:0;margin-inline-end:22px}
+</style>
+</head>
+<body>
+<header><div class="nav">
+<a class="logo" href="#" onclick="show('home');return false"><span class="mark">✉</span>Temp<span>Mail</span></a>
+<nav>
+<a href="#" onclick="show('home');return false" data-i="home">Home</a>
+<a href="#" onclick="show('ten');return false">10 Minute Mail</a>
+<a href="#" onclick="show('blog');return false">Blog</a>
+<a href="#" onclick="show('about');return false" data-i="about">About</a>
+<a href="#" onclick="show('contact');return false" data-i="contact">Contact</a>
+</nav>
+<button class="iconbtn" onclick="toggleLang()" id="langbtn">اردو</button>
+<button class="iconbtn" onclick="toggleDark()" id="darkbtn">🌙</button>
+</div></header>
+
+<main>
+<!-- HOME -->
+<section class="page active" id="page-home">
+<div class="hero">
+<h1 data-i="h1">Your Free <em>Temp Mail</em> Address</h1>
+<p data-i="sub">Disposable temporary email — no registration, no password. Copy it, receive OTP codes &amp; verification emails, stay spam-free.</p>
+</div>
+
+<div class="card">
+<div class="addrlabel" data-i="youraddr">Your temporary email address</div>
+<div class="addrrow"><div id="addr">…</div>
+<button class="btn btn-primary" onclick="copyAddr()" data-i="copy">📋 Copy</button></div>
+<div class="countdown"><span data-i="autochange">Address auto-changes in</span> <b id="cd">10:00</b></div>
+<div class="bar"><i id="barfill" style="width:100%"></i></div>
+<div class="btnrow">
+<button class="btn btn-primary" onclick="copyAddr()" data-i="copy">📋 Copy</button>
+<button class="btn btn-ghost" onclick="randomAddr()" data-i="random">🎲 Random</button>
+<button class="btn btn-ghost" onclick="openChange()" data-i="change">✏️ Change</button>
+<button class="btn btn-ghost" onclick="openQR()">▦ QR Code</button>
+<button class="btn btn-ghost" onclick="openHistory()" data-i="history">🕘 History</button>
+<button class="btn btn-ghost" onclick="deleteAddr()" data-i="del">🗑 Delete</button>
+</div>
+<div class="notice" id="mailnotice">⚠️ <span data-i="notice">Email receiving is being activated on our mail domain. Until then this address is for preview — OTP emails will start arriving as soon as activation completes.</span></div>
+</div>
+
+<div class="adslot">Advertisement</div>
+
+<div class="card">
+<div class="inboxhead"><span class="dot"></span><h2 data-i="inbox">Messages</h2>
+<button class="btn btn-primary" onclick="refreshInbox()" data-i="refresh">↻ Refresh</button></div>
+<div id="inbox"><div class="empty"><div class="big">📭</div><p data-i="empty">No messages yet. Your inbox refreshes automatically.</p></div></div>
+</div>
+
+<div class="features">
+<div class="feat"><div class="ic">⚡</div><h3 data-i="f1t">Instant &amp; Free</h3><p data-i="f1">A fresh temporary email address the second you open the page. No sign-up, no password, no personal data — ever.</p></div>
+<div class="feat"><div class="ic">🛡️</div><h3 data-i="f2t">Private &amp; Safe</h3><p data-i="f2">Keep your real inbox clean. Use Temp Mail for OTP codes, sign-ups and downloads, and leave spam behind.</p></div>
+<div class="feat"><div class="ic">⏱️</div><h3 data-i="f3t">Auto-Change Every 10 Minutes</h3><p data-i="f3">Your address refreshes automatically every 10 minutes, or change it yourself anytime. Old addresses stay in History so a waiting OTP is never lost.</p></div>
+<div class="feat"><div class="ic">📱</div><h3 data-i="f4t">Works Everywhere</h3><p data-i="f4">Mobile, tablet or computer — copy in one tap, scan the QR code, dark mode and Urdu included.</p></div>
+</div>
+
+<div class="card article">
+<h2 data-i="what">What is Temp Mail?</h2>
+<p data-i="whatp">Temp Mail is a free disposable email service. Instead of giving your real email address to every website, you use a temporary address that receives mail for a short time and then disappears. It is perfect for OTP verification codes, account sign-ups, free downloads and anywhere you do not want spam following you forever.</p>
+<h2 data-i="how">How to use it</h2>
+<ul>
+<li data-i="s1">Copy your temporary address above.</li>
+<li data-i="s2">Paste it on the website that asks for your email.</li>
+<li data-i="s3">Come back here — the OTP code or verification email appears in Messages.</li>
+<li data-i="s4">Open it, copy the code, and you are done. Messages are deleted automatically.</li>
+</ul>
+<p data-i="warn">Please do not use a temporary address for banking or important accounts you must recover later — anyone who knows the address can read its inbox, and addresses expire.</p>
+</div>
+<div class="adslot">Advertisement</div>
+</section>
+
+<!-- 10 MINUTE MAIL -->
+<section class="page" id="page-ten">
+<div class="hero"><h1>10 Minute Mail</h1>
+<p data-i="tensub">An email address that lives for exactly 10 minutes — then it is gone forever.</p></div>
+<div class="card">
+<div class="addrlabel" data-i="youraddr">Your temporary email address</div>
+<div class="addrrow"><div id="addr10">…</div>
+<button class="btn btn-primary" onclick="copyText(document.getElementById('addr10').textContent)" data-i="copy">📋 Copy</button></div>
+<div class="countdown"><span data-i="expires">Expires in</span> <b id="cd10">10:00</b></div>
+<div class="bar"><i id="bar10" style="width:100%"></i></div>
+<div class="btnrow"><button class="btn btn-primary" onclick="copyText(document.getElementById('addr10').textContent)" data-i="copy">📋 Copy</button>
+<button class="btn btn-ghost" onclick="restart10()" data-i="restart">↻ New 10-Minute Address</button></div>
+</div>
+<div class="card"><div class="inboxhead"><span class="dot"></span><h2 data-i="inbox">Messages</h2>
+<button class="btn btn-primary" onclick="refreshInbox()" data-i="refresh">↻ Refresh</button></div>
+<div class="empty"><div class="big">📭</div><p data-i="empty">No messages yet. Your inbox refreshes automatically.</p></div></div>
+</section>
+
+<!-- BLOG -->
+<section class="page" id="page-blog">
+<div class="hero"><h1>Blog</h1><p data-i="blogsub">Guides about temporary email, privacy and staying spam-free.</p></div>
+<div id="bloglist"></div>
+<div class="card article" id="blogpost" style="display:none"></div>
+</section>
+
+<!-- ABOUT -->
+<section class="page" id="page-about"><div class="card article">
+<h2>About Temp Mail</h2>
+<p>Temp Mail is a free disposable temporary email service built for everyone who is tired of spam. Every day, websites ask for your email address before giving you a download, a trial or a verification code — and then your real inbox fills with newsletters you never wanted.</p>
+<p>With Temp Mail you get a working temporary address instantly, with no registration and no personal data. Your address auto-changes every 10 minutes, you can change or randomize it anytime, and your previous addresses stay in History so a waiting OTP code is never lost. Messages are kept only briefly and then deleted automatically.</p>
+<p>Temp Mail is receive-only: you can read OTP codes and verification emails, but you cannot send mail from a temporary address. Please never use it for banking or accounts you will need to recover in the future.</p>
+</div></section>
+
+<!-- CONTACT -->
+<section class="page" id="page-contact"><div class="card">
+<h2 data-i="contact">Contact</h2>
+<p style="color:var(--muted);margin:10px 0" data-i="contactp">Questions, suggestions or a domain that a website blocked? Send us a message.</p>
+<input id="cname" placeholder="Your name" style="width:100%;padding:13px;border:1px solid var(--border);border-radius:11px;background:var(--bg);color:var(--text);margin-top:8px">
+<input id="cemail" placeholder="Your email" style="width:100%;padding:13px;border:1px solid var(--border);border-radius:11px;background:var(--bg);color:var(--text);margin-top:8px">
+<textarea id="cmsg" rows="5" placeholder="Your message" style="width:100%;padding:13px;border:1px solid var(--border);border-radius:11px;background:var(--bg);color:var(--text);margin-top:8px"></textarea>
+<button class="btn btn-primary" style="margin-top:14px" onclick="sendContact()" data-i="send">Send Message</button>
+</div></section>
+
+<!-- PRIVACY -->
+<section class="page" id="page-privacy"><div class="card article">
+<h2>Privacy Policy</h2>
+<p>Temp Mail is designed so we know as little about you as possible. We do not ask for your name, phone number or real email address, and there is no account or password.</p>
+<h2>What we store</h2>
+<ul><li>Your current and previous temporary addresses are stored only in your own browser (local storage) so History works.</li>
+<li>Emails sent to a temporary address are stored on our mail server only long enough for you to read them, then deleted automatically (within 12 hours).</li>
+<li>Anyone who knows a temporary address can read its inbox — never use it for sensitive accounts.</li></ul>
+<h2>Cookies &amp; ads</h2>
+<p>We may use cookies for basic preferences (theme, language) and, in future, for advertising (such as Google AdSense) which may use cookies to show relevant ads. You can block cookies in your browser settings.</p>
+<h2>Contact</h2><p>For privacy questions, use the Contact page.</p>
+</div></section>
+
+<!-- TERMS -->
+<section class="page" id="page-terms"><div class="card article">
+<h2>Terms of Service</h2>
+<p>By using Temp Mail you agree to these terms.</p>
+<ul>
+<li>Temp Mail provides free, receive-only temporary email addresses. Sending email is not supported.</li>
+<li>Addresses and messages expire automatically; we do not guarantee delivery or storage of any message.</li>
+<li>Do not use Temp Mail for banking, government, or any account you may need to recover later.</li>
+<li>Do not use the service for fraud, spam, harassment or any illegal activity. We may block addresses or domains that are abused.</li>
+<li>Some websites block temporary email domains; we cannot guarantee every site will accept an address.</li>
+<li>The service is provided "as is", free of charge, without warranties.</li>
+</ul>
+</div></section>
+</main>
+
+<footer>
+<nav>
+<a href="#" onclick="show('home');return false">Home</a>
+<a href="#" onclick="show('ten');return false">10 Minute Mail</a>
+<a href="#" onclick="show('blog');return false">Blog</a>
+<a href="#" onclick="show('about');return false">About</a>
+<a href="#" onclick="show('contact');return false">Contact</a>
+<a href="#" onclick="show('privacy');return false">Privacy Policy</a>
+<a href="#" onclick="show('terms');return false">Terms</a>
+</nav>
+<div>© <span id="yr"></span> Temp Mail — Free Disposable Temporary Email</div>
+</footer>
+
+<dialog id="dlg-change"><div class="dlg">
+<h3 data-i="change">✏️ Change</h3>
+<label data-i="username">Username</label><input id="ch-user" maxlength="30">
+<label style="display:block;margin-top:12px">Domain</label><select id="ch-domain"></select>
+<p style="margin-top:14px;color:var(--muted)"><span data-i="preview">Preview</span>: <b id="ch-preview" style="color:var(--text)"></b></p>
+<div class="btnrow" style="justify-content:flex-end">
+<button class="btn btn-ghost" onclick="closeDlg('dlg-change')" data-i="cancel">Cancel</button>
+<button class="btn btn-primary" onclick="applyChange()" data-i="apply">Use This Address</button></div>
+</div></dialog>
+
+<dialog id="dlg-history"><div class="dlg">
+<h3 data-i="history">🕘 History</h3>
+<input id="hist-search" placeholder="Search…" oninput="renderHistory()">
+<div id="hist-list"></div>
+<div class="btnrow" style="justify-content:flex-end"><button class="btn btn-ghost" onclick="closeDlg('dlg-history')" data-i="close">Close</button></div>
+</div></dialog>
+
+<dialog id="dlg-qr"><div class="dlg" style="text-align:center">
+<h3>QR Code</h3><div id="qrcode"></div>
+<p id="qr-addr" style="font-weight:800;word-break:break-all;margin:10px 0"></p>
+<div class="btnrow"><button class="btn btn-primary" onclick="copyAddr()" data-i="copy">📋 Copy</button>
+<button class="btn btn-ghost" onclick="closeDlg('dlg-qr')" data-i="close">Close</button></div>
+</div></dialog>
+
+<div id="cookie"><span data-i="cookie">We use cookies for preferences and ads. By using Temp Mail you accept our Privacy Policy.</span>
+<button class="btn btn-primary" style="padding:9px 18px" onclick="acceptCookie()">OK</button></div>
+<div id="toast"></div>
+
+<script>
+/* ===== Temp Mail config =====
+   MAIL_API: when the mail domain + Cloudflare Email Worker are live,
+   set this to the inbox API base, e.g. "https://api.tempmailnow.top"
+   Endpoints expected: GET /inbox?address=<addr> -> [{from,subject,body,date}]
+*/
+const MAIL_API = "";
+const DOMAINS = ["tempmailnow.top"];
+const TEN_MIN = 600;
+let lang = localStorage.getItem("tm_lang") || "en";
+let current = localStorage.getItem("tm_addr") || "";
+let history = JSON.parse(localStorage.getItem("tm_history") || "[]");
+let deadline = +(localStorage.getItem("tm_deadline") || 0);
+let addr10 = "", deadline10 = 0;
+
+const I18N = {
+ur:{home:"ہوم",about:"تعارف",contact:"رابطہ",h1:"آپ کا مفت <em>ٹیمپ میل</em> پتہ",sub:"عارضی ای میل — نہ رجسٹریشن، نہ پاس ورڈ۔ کاپی کریں، OTP اور تصدیقی ای میل حاصل کریں، سپام سے بچیں۔",youraddr:"آپ کا عارضی ای میل پتہ",copy:"📋 کاپی کریں",autochange:"پتہ خودکار بدلے گا",random:"🎲 رینڈم",change:"✏️ بدلیں",history:"🕘 ہسٹری",del:"🗑 حذف کریں",notice:"ای میل وصول کرنے کا نظام ہمارے میل ڈومین پر فعال کیا جا رہا ہے۔ تب تک یہ پتہ پیش نظارہ کے لیے ہے — فعال ہوتے ہی OTP آنا شروع ہو جائے گا۔",inbox:"پیغامات",refresh:"↻ ریفریش",empty:"ابھی کوئی پیغام نہیں۔ ان باکس خودکار ریفریش ہوتا ہے۔",f1t:"فوری اور مفت",f1:"صفحہ کھولتے ہی نیا عارضی ای میل پتہ۔ نہ سائن اپ، نہ پاس ورڈ، نہ ذاتی ڈیٹا۔",f2t:"پرائیویٹ اور محفوظ",f2:"اصل ان باکس صاف رکھیں۔ OTP، سائن اپ اور ڈاؤن لوڈ کے لیے ٹیمپ میل استعمال کریں۔",f3t:"ہر 10 منٹ میں خودکار تبدیلی",f3:"پتہ ہر 10 منٹ میں خود بدلتا ہے، آپ بھی کبھی بھی بدل سکتے ہیں۔ پرانے پتے ہسٹری میں رہتے ہیں تاکہ منتظر OTP ضائع نہ ہو۔",f4t:"ہر جگہ چلتا ہے",f4:"موبائل، ٹیبلٹ یا کمپیوٹر — ایک ٹیپ میں کاپی، QR کوڈ، ڈارک موڈ اور اردو شامل۔",what:"ٹیمپ میل کیا ہے؟",whatp:"ٹیمپ میل ایک مفت عارضی ای میل سروس ہے۔ ہر ویب سائٹ کو اصل ای میل دینے کے بجائے عارضی پتہ استعمال کریں جو کچھ دیر میل وصول کر کے ختم ہو جاتا ہے۔ OTP کوڈ، سائن اپ اور ڈاؤن لوڈ کے لیے بہترین۔",how:"استعمال کیسے کریں",s1:"اوپر دیا عارضی پتہ کاپی کریں۔",s2:"جس ویب سائٹ نے ای میل مانگا ہے وہاں لگا دیں۔",s3:"یہاں واپس آئیں — OTP یا تصدیقی ای میل پیغامات میں آ جائے گا۔",s4:"کھولیں، کوڈ کاپی کریں، کام ہو گیا۔ پیغامات خودکار حذف ہو جاتے ہیں۔",warn:"براہ کرم بینک یا اہم اکاؤنٹس کے لیے عارضی پتہ استعمال نہ کریں — جسے پتہ معلوم ہو وہ ان باکس پڑھ سکتا ہے، اور پتے ختم ہو جاتے ہیں۔",tensub:"ای میل پتہ جو صرف 10 منٹ زندہ رہتا ہے — پھر ہمیشہ کے لیے ختم۔",expires:"ختم ہونے میں",restart:"↻ نیا 10 منٹ والا پتہ",blogsub:"عارضی ای میل، پرائیویسی اور سپام سے بچنے کی رہنمائی۔",contactp:"سوال، تجویز یا کوئی ڈومین جو کسی ویب سائٹ نے بلاک کیا؟ پیغام بھیجیں۔",send:"پیغام بھیجیں",username:"یوزر نیم",preview:"پیش نظارہ",cancel:"منسوخ",apply:"یہ پتہ استعمال کریں",close:"بند کریں",cookie:"ہم ترجیحات اور اشتہارات کے لیے کوکیز استعمال کرتے ہیں۔ ٹیمپ میل استعمال کر کے آپ ہماری پرائیویسی پالیسی قبول کرتے ہیں۔",copied:"کاپی ہو گیا ✅",newaddr:"نیا پتہ تیار ہے ✅",sent:"پیغام بھیج دیا گیا ✅",checking:"ان باکس چیک ہو رہا ہے…"}
+};
+function t(k){return (I18N[lang]&&I18N[lang][k])||null}
+function applyLang(){
+ document.documentElement.lang = lang==="ur"?"ur":"en";
+ document.documentElement.dir = lang==="ur"?"rtl":"ltr";
+ document.getElementById("langbtn").textContent = lang==="ur"?"English":"اردو";
+ document.querySelectorAll("[data-i]").forEach(el=>{
+   if(!el.dataset.en) el.dataset.en = el.innerHTML;
+   const v = t(el.dataset.i);
+   el.innerHTML = v || el.dataset.en;
+ });
+}
+function toggleLang(){lang = lang==="ur"?"en":"ur";localStorage.setItem("tm_lang",lang);applyLang()}
+function toggleDark(){document.body.classList.toggle("dark");localStorage.setItem("tm_dark",document.body.classList.contains("dark")?"1":"");document.getElementById("darkbtn").textContent=document.body.classList.contains("dark")?"☀️":"🌙"}
+if(localStorage.getItem("tm_dark")){document.body.classList.add("dark");document.getElementById("darkbtn").textContent="☀️"}
+
+function randUser(){const c="abcdefghijklmnopqrstuvwxyz0123456789";let s="";for(let i=0;i<10;i++)s+=c[Math.floor(Math.random()*c.length)];return s}
+function makeAddr(){return randUser()+"@"+DOMAINS[Math.floor(Math.random()*DOMAINS.length)]}
+function save(){localStorage.setItem("tm_addr",current);localStorage.setItem("tm_history",JSON.stringify(history.slice(0,25)));localStorage.setItem("tm_deadline",deadline)}
+function setAddr(a,resetTimer=true){
+ current=a;
+ history=[a,...history.filter(x=>x!==a)].slice(0,25);
+ if(resetTimer) deadline=Date.now()+TEN_MIN*1000;
+ document.getElementById("addr").textContent=a; save(); refreshInbox();
+}
+function randomAddr(){setAddr(makeAddr());toast(t("newaddr")||"New address ready ✅")}
+function deleteAddr(){setAddr(makeAddr());toast(t("newaddr")||"New address ready ✅")}
+function copyText(s){navigator.clipboard.writeText(s).then(()=>toast(t("copied")||"Copied ✅"))}
+function copyAddr(){copyText(current)}
+function toast(m){const el=document.getElementById("toast");el.textContent=m;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2200)}
+function fmt(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+
+setInterval(()=>{
+ let left=Math.max(0,Math.round((deadline-Date.now())/1000));
+ if(left<=0){setAddr(makeAddr());left=TEN_MIN}
+ document.getElementById("cd").textContent=fmt(left);
+ document.getElementById("barfill").style.width=(left/TEN_MIN*100)+"%";
+ let l10=Math.max(0,Math.round((deadline10-Date.now())/1000));
+ const cd10=document.getElementById("cd10");
+ if(cd10){cd10.textContent=fmt(l10);document.getElementById("bar10").style.width=(l10/TEN_MIN*100)+"%"}
+},500);
+
+function show(p){document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));document.getElementById("page-"+p).classList.add("active");window.scrollTo(0,0);if(p==="ten"&&!addr10)restart10()}
+function restart10(){addr10=makeAddr();deadline10=Date.now()+TEN_MIN*1000;document.getElementById("addr10").textContent=addr10}
+
+function openChange(){
+ const sel=document.getElementById("ch-domain");sel.innerHTML=DOMAINS.map(d=>`<option>${d}</option>`).join("");
+ document.getElementById("ch-user").value=current.split("@")[0];updPreview();
+ document.getElementById("dlg-change").showModal();
+}
+function updPreview(){document.getElementById("ch-preview").textContent=(document.getElementById("ch-user").value.trim().toLowerCase()||"…")+"@"+document.getElementById("ch-domain").value}
+document.addEventListener("input",e=>{if(e.target.id==="ch-user"||e.target.id==="ch-domain")updPreview()});
+function applyChange(){
+ const u=document.getElementById("ch-user").value.trim().toLowerCase();
+ if(!/^[a-z0-9._-]{3,30}$/.test(u)){toast("Username: 3–30 letters/numbers");return}
+ setAddr(u+"@"+document.getElementById("ch-domain").value);closeDlg("dlg-change");toast(t("newaddr")||"New address ready ✅");
+}
+function openHistory(){renderHistory();document.getElementById("dlg-history").showModal()}
+function renderHistory(){
+ const q=(document.getElementById("hist-search").value||"").toLowerCase();
+ document.getElementById("hist-list").innerHTML=history.filter(a=>a.includes(q)).map(a=>
+ `<div class="hist-item"><span>${a}</span>${a===current?'<span class="badge">CURRENT</span>':''}
+  <button class="smallbtn use" onclick="useHist('${a}')">Use</button>
+  <button class="smallbtn" onclick="copyText('${a}')">📋</button>
+  <button class="smallbtn" onclick="delHist('${a}')">🗑</button></div>`).join("")||'<p style="color:var(--muted);margin-top:12px">—</p>';
+}
+function useHist(a){setAddr(a);closeDlg("dlg-history")}
+function delHist(a){history=history.filter(x=>x!==a);save();renderHistory()}
+function openQR(){
+ const box=document.getElementById("qrcode");box.innerHTML="";
+ new QRCode(box,{text:current,width:200,height:200});
+ document.getElementById("qr-addr").textContent=current;
+ document.getElementById("dlg-qr").showModal();
+}
+function closeDlg(id){document.getElementById(id).close()}
+
+async function refreshInbox(){
+ const box=document.getElementById("inbox");
+ if(!MAIL_API)return; /* receiving not activated yet — honest empty state, never fake mail */
+ try{
+  const r=await fetch(MAIL_API+"/inbox?address="+encodeURIComponent(current));
+  const msgs=await r.json();
+  if(!msgs.length){box.innerHTML='<div class="empty"><div class="big">📭</div><p>'+(t("empty")||"No messages yet.")+'</p></div>';return}
+  box.innerHTML=msgs.map(m=>`<div class="msg" onclick="this.classList.toggle('open')"><div class="from">${esc(m.from)}</div><div class="subj">${esc(m.subject||"(no subject)")} · ${esc(m.date||"")}</div><div class="body">${esc(m.body||"")}</div></div>`).join("");
+ }catch(e){}
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+setInterval(refreshInbox,15000);
+
+function sendContact(){
+ const n=document.getElementById("cname").value.trim(),m=document.getElementById("cmsg").value.trim();
+ if(!n||!m){toast("Name + message required");return}
+ const all=JSON.parse(localStorage.getItem("tm_contact")||"[]");all.push({n,e:document.getElementById("cemail").value,m,at:Date.now()});
+ localStorage.setItem("tm_contact",JSON.stringify(all));toast(t("sent")||"Message sent ✅");
+ document.getElementById("cmsg").value="";
+}
+function acceptCookie(){localStorage.setItem("tm_cookie","1");document.getElementById("cookie").style.display="none"}
+if(!localStorage.getItem("tm_cookie"))document.getElementById("cookie").style.display="flex";
+
+const POSTS=[
+{t:"What Is a Temporary Email Address and Why Use One?",d:"A temporary email address is a disposable inbox you use instead of your real email. Websites constantly ask for an email before showing a download, starting a trial, or sending a verification code — and many of them then send marketing mail forever, or worse, leak your address in a data breach.\n\nA temp mail address solves this: you copy it, paste it on the site, read the OTP code or confirmation link in your temporary inbox, and walk away. The address expires, the spam goes nowhere, and your real inbox stays clean.\n\nUse temporary email for sign-ups you are only testing, free downloads, forums, and any site you do not fully trust. Never use it for banking or accounts you must recover later, because temporary addresses expire and anyone who knows the address can read its inbox."},
+{t:"How to Receive OTP Codes with Temp Mail",d:"Many services verify you with a one-time password (OTP) sent by email. With Temp Mail the process takes seconds:\n\n1. Copy your temporary address from the home page.\n2. Paste it into the sign-up form and request the code.\n3. Return to Temp Mail — the message appears in your inbox automatically (or press Refresh).\n4. Open the message, copy the code, and paste it back into the site.\n\nTwo tips: first, your address auto-changes every 10 minutes, but the old address stays in History, so a slow OTP is never lost — just open History and switch back. Second, a few websites block known temporary domains; if a code never arrives, press Random to get a fresh address and try again."},
+{t:"Temp Mail vs 10 Minute Mail: Which Should You Use?",d:"Both give you a disposable inbox, but they are built for different moments.\n\nTemp Mail (the home page) keeps your address for as long as you need it: it auto-refreshes every 10 minutes to stay fresh, you can change or randomize it anytime, and History remembers your previous 25 addresses. It is the right choice when a verification email might take a while.\n\n10 Minute Mail is stricter: the address lives for exactly 10 minutes and then disappears forever. It is perfect for a quick download or a one-time code you expect immediately.\n\nRule of thumb: if you might need the inbox again later, use Temp Mail. If you want maximum disposability, use 10 Minute Mail."}
+];
+document.getElementById("bloglist").innerHTML=POSTS.map((p,i)=>`<div class="card"><h2 style="font-size:21px">${p.t}</h2><p style="color:var(--muted);margin:10px 0">${p.d.split("\n")[0].slice(0,160)}…</p><button class="btn btn-primary" onclick="openPost(${i})">Read More</button></div>`).join("");
+function openPost(i){const el=document.getElementById("blogpost");el.style.display="block";el.innerHTML=`<h2>${POSTS[i].t}</h2>`+POSTS[i].d.split("\n\n").map(x=>`<p>${esc(x).replace(/\n/g,"<br>")}</p>`).join("");el.scrollIntoView({behavior:"smooth"})}
+
+document.getElementById("yr").textContent=new Date().getFullYear();
+if(!current||!deadline||deadline<Date.now()){setAddr(makeAddr())}
+else{document.getElementById("addr").textContent=current;if(!history.includes(current))history=[current,...history];save()}
+applyLang();
+</script>
+</body>
+</html>
