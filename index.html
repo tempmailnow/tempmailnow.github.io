@@ -524,6 +524,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
 <a href="#" onclick="show('privacy');return false">Privacy Policy</a>
 <a href="#" onclick="show('terms');return false">Terms of Service</a>
 <a href="#" onclick="show('disclaimer');return false">Disclaimer</a>
+<a href="#" onclick="show('sitemap');return false">Sitemap</a>
 </nav></div>
 </div>
 <div class="foot-bar">© <span id="yr"></span> <b>Temp Mail</b> — Free Disposable Temporary Email · Inbox powered by <a href="https://1sec.email" target="_blank" rel="noopener">1sec.email</a> &amp; <a href="https://maildrop.cc" target="_blank" rel="noopener">maildrop.cc</a><br>Made for privacy: no sign-up, no history, no stored address data.</div>
@@ -705,7 +706,6 @@ document.getElementById("yr").textContent=new Date().getFullYear();
 try{const _c=sessionStorage.getItem("tm_cur"),_d=+sessionStorage.getItem("tm_dl")||0;
  if(_c&&_d>Date.now()&&_d-Date.now()<=AUTO_SEC*1000){current=_c;deadline=_d;document.getElementById("addr").textContent=_c;refreshInbox()}
  else setAddr(makeAddr())}catch(e){setAddr(makeAddr())}
-else{document.getElementById("addr").textContent=current;if(!history.includes(current))history=[current,...history];save()}
 document.getElementById("langsel").innerHTML=Object.entries(LANG_NAMES).map(([k,v])=>`<option value="${k}">🌐 ${v}</option>`).join("");
 applyLang();
 </script>
