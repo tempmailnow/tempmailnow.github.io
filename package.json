@@ -1,0 +1,11 @@
+{
+  "name": "@tempmailnow/temp-mail",
+  "version": "1.0.0",
+  "description": "Temp Mail - Free Disposable Temporary Email. Live: https://tempmailnow.github.io/",
+  "homepage": "https://tempmailnow.github.io/",
+  "repository": { "type": "git", "url": "https://github.com/tempmailnow/tempmailnow.github.io.git" },
+  "keywords": ["temp-mail","temporary-email","disposable-email","10-minute-mail","otp-email","free-email"],
+  "license": "MIT",
+  "files": ["index.html","README.md"],
+  "publishConfig": { "registry": "https://npm.pkg.github.com" }
+}
