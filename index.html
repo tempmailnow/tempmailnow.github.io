@@ -388,7 +388,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
 <li>⚡ <b>Instant human-name address</b> — like ali.haider42, ready the second the page opens, unlimited for every visitor</li>
 <li>📩 <b>Real live inbox</b> — OTP codes, verification links and emails arrive automatically</li>
 <li>⏱️ <b>Auto-change every 10 minutes</b> with visible countdown, plus Random / Change / Delete anytime</li>
-<li>🌐 <b>Two free domains</b> — @1sec.email (default) and @maildrop.cc, your choice</li>
+<li>🌐 <b>Two free domains</b> — @1sec.email (default) and @maildrop.cc (public inbox — anyone who knows the address can read it), your choice</li>
 <li>📋 <b>Copy everywhere</b> and a centered <b>QR code</b> to scan the address to your phone</li>
 <li>⏳ <b>10 Minute Mail</b> — an address that lives exactly 10 minutes</li>
 <li>🌍 <b>22 languages</b> — the site opens in your own language automatically</li>
@@ -615,7 +615,7 @@ if(localStorage.getItem("tm_dark")){document.body.classList.add("dark");document
 
 const FIRST_NAMES=['ali', 'ahmed', 'muhammad', 'fatima', 'ayesha', 'hassan', 'hussain', 'usman', 'omar', 'bilal', 'hamza', 'zainab', 'maryam', 'khadija', 'ibrahim', 'yusuf', 'adam', 'noor', 'sara', 'amina', 'john', 'michael', 'david', 'james', 'robert', 'mary', 'anna', 'emma', 'olivia', 'sophia', 'liam', 'noah', 'lucas', 'mia', 'ava', 'ethan', 'lucas', 'amelia', 'harper', 'evelyn', 'henry', 'leo', 'jack', 'ella', 'grace', 'chloe', 'daniel', 'samuel', 'benjamin', 'alexander', 'victoria', 'isabella', 'charlotte', 'oliver', 'george', 'arthur', 'harry', 'oscar', 'alfie', 'freya', 'ivy', 'florence', 'willow', 'lily', 'ruby', 'evie', 'elena', 'sofia', 'mateo', 'lucia', 'hugo', 'martin', 'pablo', 'carmen', 'diego', 'valeria', 'santiago', 'camila', 'fernando', 'alejandro', 'gabriel', 'rafael', 'lucas', 'pedro', 'joao', 'maria', 'ana', 'francisco', 'antonio', 'carlos', 'paulo', 'fernanda', 'juliana', 'marcos', 'patricia', 'hans', 'peter', 'thomas', 'andreas', 'stefan', 'julia', 'laura', 'lena', 'marie', 'sophie', 'pierre', 'jean', 'michel', 'alain', 'philippe', 'nicolas', 'christophe', 'isabelle', 'sylvie', 'catherine', 'ivan', 'dmitry', 'sergey', 'andrey', 'alexey', 'mikhail', 'elena', 'olga', 'natalia', 'tatiana', 'ekaterina', 'anna', 'maria', 'ahmet', 'mehmet', 'mustafa', 'emre', 'burak', 'ayse', 'fatma', 'emine', 'hatice', 'zeynep', 'elif', 'meryem', 'budi', 'agus', 'slamet', 'joko', 'siti', 'dewi', 'rina', 'ani', 'fitri', 'rahul', 'amit', 'rajesh', 'suresh', 'priya', 'anjali', 'kavita', 'sunita', 'arjun', 'vikram', 'rohit', 'sneha', 'pooja', 'neha', 'wei', 'lei', 'na', 'min', 'jing', 'qiang', 'yang', 'yan', 'jie', 'tao', 'ming', 'chao', 'xiu', 'hua', 'yuki', 'hiroshi', 'takashi', 'kenji', 'satoshi', 'yoko', 'keiko', 'akiko', 'minjun', 'jihoon', 'seoyeon', 'jiyoon', 'hyun', 'taehyung', 'ahmed', 'mohamed', 'mahmoud', 'mostafa', 'fatma', 'mariam', 'nour', 'salma', 'youssef', 'karim', 'tariq', 'layla', 'rana', 'dina', 'huda', 'samer', 'rami', 'nadia', 'leila', 'amir', 'reza', 'mohammad', 'ali', 'hossein', 'mehdi', 'zahra', 'fatemeh', 'maryam', 'sara', 'niloofar', 'arslan', 'timur', 'aigerim', 'aibek', 'madina', 'zhanar', 'erlan', 'ainur', 'daniyar', 'camilla', 'alessandro', 'francesco', 'lorenzo', 'matteo', 'andrea', 'giulia', 'sofia', 'aurora', 'alice', 'ginevra', 'emma', 'giorgia', 'jakub', 'jan', 'stanislav', 'tomas', 'lukas', 'tereza', 'katerina', 'lucie', 'petra', 'martina', 'pieter', 'jan', 'sander', 'dries', 'femke', 'lotte', 'emma', 'julia', 'sophie', 'niels', 'mads', 'frederik', 'rasmus', 'mette', 'camilla', 'sofie', 'anna', 'lars', 'erik', 'anders', 'mikael', 'anna', 'maria', 'sara', 'emma', 'johan', 'per', 'magnus', 'henrik', 'kari', 'matti', 'juhani', 'anna', 'maria', 'sanna', 'minna'];
 const LAST_NAMES=['haider', 'khan', 'ahmed', 'ali', 'hussain', 'shah', 'malik', 'chaudhry', 'sheikh', 'qureshi', 'ansari', 'farooqi', 'siddiqui', 'rashid', 'iqbal', 'aslam', 'akhtar', 'mahmood', 'azam', 'sharif', 'butt', 'mirza', 'baig', 'syed', 'hashmi', 'rizvi', 'zaidi', 'abbas', 'raza', 'naqvi', 'jafri', 'smith', 'johnson', 'brown', 'taylor', 'miller', 'davis', 'garcia', 'rodriguez', 'wilson', 'martinez', 'anderson', 'thomas', 'hernandez', 'moore', 'martin', 'jackson', 'thompson', 'white', 'lopez', 'lee', 'gonzalez', 'harris', 'clark', 'lewis', 'robinson', 'walker', 'perez', 'hall', 'young', 'allen', 'sanchez', 'wright', 'king', 'scott', 'green', 'baker', 'adams', 'nelson', 'hill', 'ramirez', 'campbell', 'mitchell', 'carter', 'roberts', 'gomez', 'phillips', 'evans', 'turner', 'diaz', 'parker', 'cruz', 'edwards', 'collins', 'reyes', 'stewart', 'morris', 'morales', 'murphy', 'cook', 'rogers', 'gutierrez', 'ortiz', 'morgan', 'cooper', 'peterson', 'bailey', 'reed', 'kelly', 'howard', 'ramos', 'kim', 'cox', 'ward', 'richardson', 'watson', 'brooks', 'chavez', 'wood', 'james', 'bennett', 'gray', 'mendoza', 'ruiz', 'hughes', 'price', 'alvarez', 'castillo', 'sanders', 'patel', 'myers', 'long', 'ross', 'foster', 'jimenez', 'powell', 'jenkins', 'perry', 'russell', 'sullivan', 'bell', 'coleman', 'butler', 'henderson', 'barnes', 'gonzales', 'fisher', 'vasquez', 'simmons', 'romero', 'jordan', 'patterson', 'alexander', 'hamilton', 'graham', 'reynolds', 'griffin', 'wallace', 'moreno', 'west', 'cole', 'hayes', 'bryant', 'herrera', 'gibson', 'ellis', 'tran', 'medina', 'aguilar', 'stevens', 'murray', 'ford', 'marshall', 'owens', 'mcdonald', 'harrison', 'ruiz', 'kennedy', 'wells', 'alvarez', 'woods', 'mendoza', 'castillo', 'olson', 'webb', 'washington', 'tucker', 'freeman', 'burns', 'henry', 'vasquez', 'snyder', 'crawford', 'jimenez', 'vargas', 'fowler', 'bowen', 'brewer', 'hoffman', 'carlson', 'silva', 'pearson', 'holland', 'douglas', 'fleming', 'jensen', 'vargas', 'byrd', 'davidson', 'hopkins', 'keller', 'terry', 'hale', 'lyons', 'jensen', 'carlson', 'silva', 'pearson', 'holland', 'douglas', 'fleming'];
-function randUser(){const a=FIRST_NAMES[Math.floor(Math.random()*FIRST_NAMES.length)],b=LAST_NAMES[Math.floor(Math.random()*LAST_NAMES.length)],n=Math.floor(10+Math.random()*90);return a+"."+b+n}
+function secureRand(m){const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%m}function randUser(){const a=FIRST_NAMES[secureRand(FIRST_NAMES.length)],b=LAST_NAMES[secureRand(LAST_NAMES.length)],n=1000+secureRand(9000);return a+"."+b+n}
 const USED_ADDRS=new Set();
 function makeAddr(){let a,tries=0;
  do{a=randUser()+"@"+DOMAINS[0];tries++}while((USED_ADDRS.has(a)||a===current)&&tries<200);
@@ -633,7 +633,7 @@ function setAddr(a,resetTimer=true){
  refreshInbox();
 }
 function randomAddr(){setAddr(makeAddr());toast(t("newaddr")||"New address ready ✅")}
-function deleteAddr(){setAddr(makeAddr());toast(t("newaddr")||"New address ready ✅")}
+async function deleteAddr(){try{if(current&&current.endsWith("@1sec.email"))await fetch(MAIL_API+"/mailbox/"+encodeURIComponent(current)+"/messages",{method:"DELETE"})}catch(e){}setAddr(makeAddr());toast(t("newaddr")||"New address ready ✅")}
 function copyText(s){navigator.clipboard.writeText(s).then(()=>toast(t("copied")||"Copied ✅"))}
 function copyAddr(){copyText(current)}
 function toast(m){const el=document.getElementById("toast");el.textContent=m;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2200)}
@@ -706,14 +706,9 @@ async function refreshInbox(){
  }catch(e){doneRefresh()}
 }
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-setInterval(refreshInbox,15000);
+setInterval(()=>{if(!document.hidden)refreshInbox()},15000);
 
-function sendContact(){
- const n=document.getElementById("cname").value.trim(),m=document.getElementById("cmsg").value.trim();
- if(!n||!m){toast("Name + message required");return}
-toast(t("sent")||"Message sent ✅");
- document.getElementById("cmsg").value="";
-}
+function sendContact(){const n=document.getElementById("cname").value.trim(),m=document.getElementById("cmsg").value.trim();if(!n||!m){toast("Please write your name and message");return}location.href="mailto:support@tempmailnow.github.io?subject="+encodeURIComponent("TempMailNow contact from "+n)+"&body="+encodeURIComponent(m)}
 function acceptCookie(){localStorage.setItem("tm_cookie","1");document.getElementById("cookie").style.display="none"}
 if(!localStorage.getItem("tm_cookie"))document.getElementById("cookie").style.display="flex";
 
