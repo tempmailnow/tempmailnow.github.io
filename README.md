@@ -8,48 +8,56 @@
 
 Mirror (same website on Cloudflare): https://tempmailnow-74d.pages.dev/
 
+📱 **Mobile app:** open the website on your phone and tap **Install** — Temp Mail installs like a real app.
+💻 **PC software:** download **TempMail-PC.zip** from the [Releases](https://github.com/tempmailnow/tempmailnow.github.io/releases) — unzip, run `Install.bat` (or just `TempMail.exe`).
+
 ---
 
 ## What is Temp Mail?
 
-Temp Mail gives you a **free disposable temporary email address** instantly. Use it instead of your real email for sign-ups, OTP verification codes, downloads and trials — your real inbox stays clean, private and spam-free.
+Temp Mail is a **free disposable temporary email service**. Instead of giving your real email to every website, you use a temporary address with a **human name** (like `ali.haider42@1sec.email`), receive your OTP code or verification email, and walk away. Spam never finds your real inbox.
 
-## ✨ Features
+**No history. No stored data.** Temp Mail keeps no history of your addresses — nothing is saved in your browser, clean and private by design.
 
-- ⚡ **Instant address** — ready the moment the page opens, no sign-up, no password, no personal data
-- 📩 **Real inbox** — OTP codes and verification emails arrive automatically, shown big with a one-tap **Copy Code** button
-- ⏱️ **Auto-change every 10 minutes** — a fresh address automatically, with a visible countdown
-- 🎲 **Random / Change anytime** — generate a new address or set your own username, unlimited times
-- ♾️ **Unlimited addresses** — every visitor gets their own address; addresses never run out
+## ✨ Everything Inside
+
+- ⚡ **Instant human-name address** — `ali.haider42`, `fatima.khan17`, `john.smith85`… unlimited, every visitor gets their own, addresses never run out
+- 📩 **Real live inbox** — OTP codes and verification emails arrive automatically
+- 🔐 **Big OTP box** — verification code shown large in green, one-tap **Copy Code**
+- ✅ **Verify button** — verification links become a big one-click Verify/Confirm button; every kind of verification works
+- ⏱️ **Auto-change every 10 minutes** — fresh address automatically, visible countdown
+- 🎲 **Random / Change / Delete anytime** — new address whenever you want, set your own username
+- 🌐 **Two free domains** — `@1sec.email` (default) and `@maildrop.cc`, your choice in Change
 - 📋 **Copy everywhere** — one tap beside the address and below it
-- 📷 **QR code** — scan to share your address to your phone
-- 🕘 **History (25 addresses)** — old addresses stay saved, so a slow OTP is never lost
-- 🗑️ **Delete** — instantly replace your address with a fresh one
-- ⏳ **10 Minute Mail** — a separate page with an address that lives exactly 10 minutes
-- 🌍 **22 languages** — English, اردو, हिन्दी, العربية, Español, Français, Deutsch, Português, Русский, Türkçe, Bahasa Indonesia, বাংলা, 中文, 日本語, 한국어, Italiano, فارسی, پښتو, Tiếng Việt, ไทย, Polski, Nederlands — the site opens in your own language automatically
-- 🌙 **Dark mode** + premium glass design, fast and smooth on mobile and desktop
-- 📝 **Blog** — original guides about temporary email, OTP codes and stopping spam
-- 📄 About / Contact / Privacy Policy / Terms / Disclaimer pages
+- 📷 **Centered QR code** — scan to send your address to your phone
+- ⏳ **10 Minute Mail** — a separate page, address lives exactly 10 minutes
+- 🌍 **22 languages** — English, اردو, हिन्दी, العربية, Español, Français, Deutsch, Português, Русский, Türkçe, Bahasa Indonesia, বাংলা, 中文, 日本語, 한국어, Italiano, فارسی, پښتو, Tiếng Việt, ไทย, Polski, Nederlands — opens in your own language automatically
+- 📱 **Installable mobile app** + 💻 **free Windows PC software**
+- 🌙 **Dark mode**, premium glass design, professional header & footer, fast on mobile, tablet, laptop and desktop
+- 🧹 **No history, no stored address data** — clean and private
+- 📝 **Blog** with original guides + About / Contact / Privacy Policy / Terms / Disclaimer
 
-## 🧭 How to Use
+## 🧭 How It Works
 
-1. Open **https://tempmailnow.github.io/** — your temporary address is already there.
-2. Tap **Copy** and paste the address on any website that asks for an email.
+1. Open **https://tempmailnow.github.io/** — your human-name temporary address is already there.
+2. Tap **Copy** and paste it on any website that asks for an email.
 3. Come back here — the OTP code or verification email appears in **Messages** automatically.
-4. Copy the code, finish your sign-up, and walk away. Spam never finds your real inbox.
+4. Copy the code (or tap the Verify button), finish your sign-up, and walk away.
+5. Your address auto-changes every 10 minutes, or press **Random** anytime for a fresh one.
+6. Nothing is kept: no history, no stored data, messages auto-delete within 24 hours.
 
 ## ⚠️ Please Note
 
 - Never use a temporary address for banking, government or any account you may need to recover later — addresses expire and anyone who knows an address can read its inbox.
-- Some websites block temporary email domains; if a code never arrives, press **Random** for a fresh address and try again.
-- Messages are deleted automatically within 24 hours.
+- Some websites block temporary email domains; if a code never arrives, press **Random** or switch domain (`@maildrop.cc`) and try again.
+- Receive-only: Temp Mail cannot send email. This stops abuse and keeps the domains clean.
 
 ## 🔎 Keywords
 
-temp mail · temporary email · disposable email · 10 minute mail · fake email · temp email generator · OTP email · verification email · throwaway email · burner email · anonymous email · free temporary inbox
+temp mail · temporary email · disposable email · 10 minute mail · fake email · temp email generator · OTP email · verification email · throwaway email · burner email · anonymous email · free temporary inbox · no history temp mail
 
-#TempMail #TemporaryEmail #DisposableEmail #10MinuteMail #OTP #FreeEmail #Privacy #NoSpam
+#TempMail #TemporaryEmail #DisposableEmail #10MinuteMail #OTP #FreeEmail #Privacy #NoSpam #NoHistory
 
 ---
 
-© Temp Mail — Free Disposable Temporary Email · Inbox powered by [1sec.email](https://1sec.email)
+© Temp Mail — Free Disposable Temporary Email · Inbox powered by [1sec.email](https://1sec.email) & [maildrop.cc](https://maildrop.cc)
