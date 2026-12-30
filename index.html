@@ -198,6 +198,7 @@ body.dark #addr{box-shadow:inset 7px 7px 14px rgba(0,0,0,.55),inset -6px -6px 12
 .iconbtn{box-shadow:5px 5px 12px rgba(80,40,160,.18),-5px -5px 12px rgba(255,255,255,.85);transition:.25s}
 .iconbtn:active{box-shadow:inset 4px 4px 9px rgba(80,40,160,.2),inset -4px -4px 9px rgba(255,255,255,.8)}
 /* Brutalism: bold blog cards */
+#bloglist{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}@media(max-width:900px){#bloglist{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){#bloglist{grid-template-columns:1fr}}
 #bloglist .card{border:3px solid var(--text);border-radius:18px;box-shadow:8px 8px 0 var(--brand);backdrop-filter:none;transition:.25s}
 #bloglist .card:hover{transform:translate(-3px,-3px);box-shadow:12px 12px 0 var(--accent)}
 /* Skeuomorphism: realistic stamp badge */
@@ -521,29 +522,22 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
 <footer>
 <div class="foot-in">
 <div>
-<div class="foot-brand"><span id="foot-logo"></span><span><b>TempMail</b><small>FREE · INSTANT · PRIVATE</small></span></div>
-<p>Free disposable temporary email with human-name addresses, a real OTP inbox, auto-change every 10 minutes and two free domains. No registration, no password, no history — your real inbox stays clean forever.</p>
-<div class="foot-badges"><span>✅ 100% Free</span><span>🔐 OTP Ready</span><span>🌍 22 Languages</span><span>🧹 No History</span></div>
+<div class="foot-brand"><img src="images/logo-icon.png" alt="TempMailNow logo" width="44" height="44" style="width:44px;height:44px;object-fit:contain;border-radius:11px;background:#fff"><span><b>TempMailNow</b></span></div>
+<p>Free temporary email service. Protect your privacy online.</p>
 </div>
-<div><h4>Temp Mail</h4><nav>
-<a href="#" onclick="show('home');return false">Home</a>
-<a href="#" onclick="show('ten');return false">10 Minute Mail</a>
-<a href="#" onclick="show('blog');return false">Blog</a>
-<a href="https://github.com/tempmailnow/tempmailnow.github.io/releases/download/v1.1.0/TempMail-Setup.exe">💻 PC Software</a>
-</nav></div>
-<div><h4>Company</h4><nav>
-<a href="#" onclick="show('about');return false">About Us</a>
-<a href="#" onclick="show('contact');return false">Contact Us</a>
-<a href="https://github.com/tempmailnow/tempmailnow.github.io" target="_blank" rel="noopener">GitHub</a>
+<div><h4>Resources</h4><nav>
+<a href="/blog/">Privacy Guides</a>
+<a href="/10-minute-mail/">10 Minute Mail</a>
+<a href="/about/">About TempMailNow</a>
+<a href="/contact/">Contact</a>
 </nav></div>
 <div><h4>Legal</h4><nav>
-<a href="#" onclick="show('privacy');return false">Privacy Policy</a>
-<a href="#" onclick="show('terms');return false">Terms of Service</a>
-<a href="#" onclick="show('disclaimer');return false">Disclaimer</a>
-<a href="#" onclick="show('sitemap');return false">Sitemap</a>
+<a href="/privacy-policy/">Privacy Policy</a>
+<a href="/terms/">Terms of Service</a>
+<a href="/disclaimer/">Disclaimer</a>
 </nav></div>
 </div>
-<div class="foot-bar">© <span id="yr"></span> <b>Temp Mail</b> — Free Disposable Temporary Email · Inbox powered by <a href="https://1sec.email" target="_blank" rel="noopener">1sec.email</a> &amp; <a href="https://maildrop.cc" target="_blank" rel="noopener">maildrop.cc</a><br>Made for privacy: no sign-up, no history, no stored address data.</div>
+<div class="foot-bar">© <span id="yr"></span> TempMailNow — All rights reserved.</div>
 </footer>
 
 <dialog id="dlg-change"><div class="dlg">
@@ -712,9 +706,13 @@ const POSTS=[
 {t:"Temp Mail vs 10 Minute Mail: Which Should You Use?",d:"Both give you a disposable inbox, but they are built for different moments.\n\nTemp Mail (the home page) keeps your address for as long as you need it: it auto-refreshes every 10 minutes to stay fresh, you can change or randomize it anytime, and No history is kept, so it stays clean and private.\n\n10 Minute Mail is stricter: the address lives for exactly 10 minutes and then disappears forever. It is perfect for a quick download or a one-time code you expect immediately.\n\nRule of thumb: if you might need the inbox again later, use Temp Mail. If you want maximum disposability, use 10 Minute Mail."},
 {t:"Free Disposable Email: Stop Spam Before It Starts",d:"Spam begins the moment your real email address lands in the wrong database. Every contest entry, free e-book, Wi-Fi login and one-time discount is a chance for your address to be sold, shared or leaked.\n\nA free disposable email address breaks that chain. Use it wherever an email is demanded but not needed: the confirmation or OTP arrives in your temporary inbox, you finish the task, and the address expires. Marketers who bought the list are mailing an address that no longer exists.\n\nTemp Mail gives you a fresh disposable address instantly, with no registration and no password. It auto-changes every 10 minutes, and no history or address data is stored. Your real inbox stays yours — clean, private and spam-free."},
 {t:"How to Sign Up Anywhere Without Your Real Email",d:"Almost every app and website now demands an email address before letting you in. If you are only testing a service, giving your real address means marketing mail, tracking and one more account tied to your identity.\n\nHere is the safe way: open Temp Mail, copy your temporary address, and paste it into the sign-up form. When the verification email arrives, it appears in your Temp Mail inbox automatically — open it, copy the OTP code or click the confirmation link, and you are in. No registration, no password, no personal data.\n\nOne warning: never use a temporary address for banking, government services or any account you may need to recover later. Temporary inboxes expire by design, and anyone who knows the address can read it. For everything else — trials, downloads, forums, testing — it is the fastest, safest way to sign up."},
-{t:"Temporary Email for Developers: Testing Sign-Up Flows",d:"If you build websites or apps, you test registration, OTP and password-reset flows again and again — and you cannot create a fresh Gmail account for every test run.\n\nTemp Mail is made for this. Each visit gives you a working disposable inbox that receives real email within seconds, shows the OTP code big with a one-tap Copy button, and lets you generate a new address with Random or set your own name with Change. No history is kept, so every test starts clean.\n\nBecause there is no sign-up, a full test cycle — generate address, register on your staging site, read the code, verify — takes under a minute. It is free, instant and works on mobile and desktop."}
+{t:"Temporary Email for Developers: Testing Sign-Up Flows",d:"If you build websites or apps, you test registration, OTP and password-reset flows again and again — and you cannot create a fresh Gmail account for every test run.\n\nTemp Mail is made for this. Each visit gives you a working disposable inbox that receives real email within seconds, shows the OTP code big with a one-tap Copy button, and lets you generate a new address with Random or set your own name with Change. No history is kept, so every test starts clean.\n\nBecause there is no sign-up, a full test cycle — generate address, register on your staging site, read the code, verify — takes under a minute. It is free, instant and works on mobile and desktop."},
+{t:"Is Temporary Email Safe? Honest Answer",d:"Yes — for the right job. A temporary address protects your real inbox from spam, tracking and data leaks when you sign up, download or test a service.\n\nThe honest limit: anyone who knows the temporary address can read its inbox, and it expires. So use temp mail for trials, downloads and verification codes — never for banking, government or accounts you must recover later.\n\nUsed that way, temporary email is one of the simplest privacy tools on the internet: free, instant and no registration."},
+{t:"Verification Links: Click, Confirm, Done",d:"Many websites send a confirmation link instead of a code. With TempMailNow it is just as easy:\n\n1. Copy your temporary address and paste it on the website.\n2. The verification email appears in your live inbox within seconds.\n3. Tap the big green Verify button, or click the link inside the message.\n\nYour account is confirmed, your real email stays private, and the temporary address auto-changes in 10 minutes. No history is kept."},
+{t:"Protect Your Privacy Online in 5 Minutes",d:"Your email address is the key to your online identity. Every time you give it away, it can be tracked, sold or leaked.\n\nFive simple habits: use a temporary address for sign-ups and downloads; never reuse passwords; turn on two-factor authentication for important accounts; check app permissions; and keep your real inbox only for people and services you trust.\n\nTempMailNow makes the first habit effortless — a fresh human-name address, a real OTP inbox, and no history, free forever."}
 ];
-document.getElementById("bloglist").innerHTML=POSTS.map((p,i)=>`<div class="card" style="overflow:hidden;padding:0"><img src="images/blog-${i+1}.png" alt="${p.t}" width="800" height="420" loading="lazy" style="width:100%;height:auto;display:block"><div style="padding:20px"><h2 style="font-size:21px">${p.t}</h2><p style="color:var(--muted);margin:10px 0">${p.d.split("\n")[0].slice(0,160)}…</p><button class="btn btn-primary" onclick="openPost(${i})">Read More</button></div></div>`).join("");
+const POST_SLUGS=["what-is-a-temporary-email-address-and-why-use-one", "how-to-receive-otp-codes-with-temp-mail", "temp-mail-vs-10-minute-mail-which-should-you-use", "free-disposable-email-stop-spam-before-it-starts", "how-to-sign-up-anywhere-without-your-real-email", "temporary-email-for-developers-testing-sign-up-flows", "is-temporary-email-safe-honest-answer", "verification-links-click-confirm-done", "protect-your-privacy-online-in-5-minutes"];
+document.getElementById("bloglist").innerHTML=POSTS.map((p,i)=>`<div class="card" style="overflow:hidden;padding:0"><img src="images/blog-${i+1}.png" alt="${p.t}" width="800" height="420" loading="lazy" style="width:100%;height:auto;display:block"><div style="padding:14px"><h2 style="font-size:17px;line-height:1.35">${p.t}</h2><p style="color:var(--muted);margin:10px 0">${p.d.split("\n")[0].slice(0,90)}…</p><button class="btn btn-primary" onclick="location.href='/blog/'+POST_SLUGS[i]+'/'">Read More</button></div></div>`).join("");
 function openPost(i){document.getElementById("bloglist").style.display="none";const el=document.getElementById("blogpost");el.style.display="block";
  el.innerHTML=`<button class="btn btn-ghost" onclick="closePost()">← Back to Blog</button><img src="images/blog-${i+1}.png" alt="${POSTS[i].t}" width="800" height="420" style="width:100%;height:auto;border-radius:16px;margin:16px 0"><h2>${POSTS[i].t}</h2>`+POSTS[i].d.split("\n\n").map(x=>`<p>${esc(x).replace(/\n/g,"<br>")}</p>`).join("")+`<button class="btn btn-primary" onclick="closePost()">← Back to Blog</button>`;
  window.scrollTo(0,0);document.title=POSTS[i].t+" — Temp Mail Blog"}
