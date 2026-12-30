@@ -239,7 +239,7 @@ img,svg,video{max-width:100%}
 @media(max-width:640px){body{font-size:15px}.btn{padding:12px 16px;font-size:15px}header .wrap{flex-wrap:wrap;gap:8px}}
 @media(min-width:1600px){body{font-size:18px}}
 @media(hover:none){.btn:active{transform:scale(.96)}}
-#installBtn{display:none}
+#installBtn{display:inline-flex}
 
 /* Professional footer (Ali, 30 Dec) */
 footer{border-top:3px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(90deg,var(--brand),var(--accent),#f59e0b) border-box;padding:0;color:var(--muted);margin-top:56px}
@@ -297,8 +297,14 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
 .inbox-card{position:relative;border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,var(--brand),var(--accent),#22c55e) border-box;border-radius:28px;box-shadow:0 24px 60px rgba(80,40,160,.20);overflow:hidden}
 
 .inboxhead h2{font-size:26px}
-#inbox .empty{padding:44px 20px;border:2px dashed rgba(255,255,255,.85);border-radius:22px;background:linear-gradient(135deg,#6d28d9,#2563eb 55%,#06b6d4);color:#fff;text-align:center;box-shadow:0 18px 42px rgba(80,40,180,.32)}
+#inbox .empty{padding:44px 20px;border:2px dashed color-mix(in srgb,var(--brand) 45%,var(--border));border-radius:22px;background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 14%,var(--card)),color-mix(in srgb,var(--accent) 14%,var(--card)));color:var(--text);text-align:center;box-shadow:0 18px 42px rgba(80,40,180,.32)}
 #inbox .empty .big{font-size:58px;filter:drop-shadow(0 12px 20px rgba(80,40,160,.28))}
+
+.card.main{transition:.35s}
+.card.main:hover{transform:translateY(-3px);box-shadow:0 30px 70px rgba(109,40,217,.30)}
+.btn,.iconbtn,.feat,.step,.msg,#inbox .empty{transition:.25s}
+.btn:hover,.iconbtn:hover{transform:translateY(-2px);filter:brightness(1.12);box-shadow:0 12px 28px rgba(80,40,180,.35)}
+#inbox .empty:hover{transform:translateY(-2px);box-shadow:0 20px 44px rgba(80,40,180,.25)}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Temp Mail — Free Disposable Temporary Email","applicationCategory":"UtilitiesApplication","operatingSystem":"Web, Android, Windows","url":"https://tempmailnow.github.io/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free disposable temporary email with human-name addresses, real OTP inbox, auto-change every 10 minutes, two free domains, 22 languages, no history.","featureList":"Instant address, OTP inbox, verification links, auto-change 10 minutes, Random/Change/Delete, QR code, 10 Minute Mail, 22 languages, mobile app, PC software, dark mode, no history"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://tempmailnow.github.io/#website", "url": "https://tempmailnow.github.io/", "name": "Temp Mail", "alternateName": "Temp Mail \u2014 Free Disposable Temporary Email", "inLanguage": "en", "publisher": {"@id": "https://tempmailnow.github.io/#org"}}, {"@type": "Organization", "@id": "https://tempmailnow.github.io/#org", "name": "Temp Mail", "url": "https://tempmailnow.github.io/", "logo": "https://tempmailnow.github.io/images/og-default.png", "sameAs": ["https://github.com/tempmailnow/tempmailnow.github.io"]}]}</script>
@@ -318,7 +324,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
 <a href="#" onclick="show('about');return false" data-i="about">About</a>
 <a href="#" onclick="show('contact');return false" data-i="contact">Contact</a>
 </nav>
-<button class="iconbtn" id="installBtn" title="Install App">📲 Install</button><a class="iconbtn" style="text-decoration:none" href="https://github.com/tempmailnow/tempmailnow.github.io/releases/download/v1.1.0/TempMail-Setup.exe" title="Download PC Software">💻 PC Software</a><select id="langsel" class="iconbtn" aria-label="Language" onchange="setLang(this.value)" style="max-width:132px"></select>
+<a class="iconbtn" id="installBtn" style="text-decoration:none" href="https://github.com/tempmailnow/tempmailnow.github.io/releases/download/v1.1.0/TempMailNow.apk" title="Download Android App APK">📲 Install App</a><a class="iconbtn" style="text-decoration:none" href="https://github.com/tempmailnow/tempmailnow.github.io/releases/download/v1.1.0/TempMail-Setup.exe" title="Download PC Software">💻 PC Software</a><select id="langsel" class="iconbtn" aria-label="Language" onchange="setLang(this.value)" style="max-width:132px"></select>
 <button class="iconbtn" onclick="toggleDark()" id="darkbtn">🌙</button>
 </div></header>
 
