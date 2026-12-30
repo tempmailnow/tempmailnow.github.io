@@ -9,6 +9,7 @@
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="Temp Mail">
 <meta name="theme-color" content="#6d28d9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c3aed'/%3E%3Cstop offset='1' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Cpath d='M12 20h40a2 2 0 0 1 2 2v20a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2V22a2 2 0 0 1 2-2z' fill='%23fff'/%3E%3Cpath d='M11 21l21 15L53 21' fill='none' stroke='%237c3aed' stroke-width='3.4' stroke-linecap='round'/%3E%3Ccircle cx='47' cy='45' r='10' fill='%23f59e0b' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M47 39v6l4.5 3' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta name="google-site-verification" content="CjEEUTVlKmkQ2ud9_IhSC5kn4E7azBGCvRIZHFoYc2Q">
 <link rel="canonical" href="https://tempmailnow.github.io/">
 <meta property="og:title" content="Temp Mail – Free Disposable Temporary Email">
@@ -165,11 +166,40 @@ body.dark .card,body.dark .feat,body.dark .step,body.dark .faq details,body.dark
 @media(max-width:640px){.card,.feat,.step{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}body::before,body::after{filter:blur(60px)}}
 *{scroll-behavior:smooth}
 .btn,.feat,.step{will-change:transform}
+/* ===== Design v4: all 8 styles, professional logo, AdSense-ready ===== */
+.logo .mark{width:46px;height:46px;border-radius:14px;background:none;box-shadow:0 10px 26px rgba(109,40,217,.45);overflow:hidden;flex:none}
+.logo .mark svg{display:block;width:100%;height:100%}
+.logo .word{font-weight:900;letter-spacing:-.8px}
+.logo .word b{color:var(--brand)}
+.logo small{display:block;font-size:10px;font-weight:700;letter-spacing:2.2px;color:var(--muted);text-transform:uppercase}
+/* Claymorphism: soft puffy steps */
+.step{border-radius:34px;box-shadow:inset 8px 8px 16px rgba(255,255,255,.85),inset -8px -8px 16px rgba(109,40,217,.12),0 22px 44px rgba(80,40,160,.16)}
+body.dark .step{box-shadow:inset 6px 6px 14px rgba(255,255,255,.08),inset -8px -8px 16px rgba(0,0,0,.45),0 22px 44px rgba(0,0,0,.5)}
+.step .n{box-shadow:inset 4px 4px 8px rgba(255,255,255,.55),inset -5px -5px 10px rgba(0,0,0,.22),0 12px 24px rgba(109,40,217,.4)}
+/* Neumorphism: soft inset address + toggles */
+#addr{box-shadow:inset 7px 7px 14px rgba(80,40,160,.16),inset -7px -7px 14px rgba(255,255,255,.9)}
+body.dark #addr{box-shadow:inset 7px 7px 14px rgba(0,0,0,.55),inset -6px -6px 12px rgba(255,255,255,.07)}
+.iconbtn{box-shadow:5px 5px 12px rgba(80,40,160,.18),-5px -5px 12px rgba(255,255,255,.85);transition:.25s}
+.iconbtn:active{box-shadow:inset 4px 4px 9px rgba(80,40,160,.2),inset -4px -4px 9px rgba(255,255,255,.8)}
+/* Brutalism: bold blog cards */
+#bloglist .card{border:3px solid var(--text);border-radius:18px;box-shadow:8px 8px 0 var(--brand);backdrop-filter:none;transition:.25s}
+#bloglist .card:hover{transform:translate(-3px,-3px);box-shadow:12px 12px 0 var(--accent)}
+/* Skeuomorphism: realistic stamp badge */
+.stamp{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 16px;border:2px dashed var(--brand);border-radius:10px;background:linear-gradient(180deg,#fffdf4,#fdf3d8);color:#7c5a10;font-weight:800;font-size:13px;letter-spacing:.6px;transform:rotate(-1.6deg);box-shadow:0 8px 20px rgba(124,90,16,.22),inset 0 1px 0 #fff}
+body.dark .stamp{background:linear-gradient(180deg,#2b2413,#1d1809);color:#f5cf6b}
+/* Smooth everything */
+.page{animation:pagein .45s cubic-bezier(.22,1,.36,1)}
+@keyframes pagein{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.btn{transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s}
+.btn:active{transform:scale(.96)}
+.msg{transition:.25s}
+dialog{animation:pagein .35s cubic-bezier(.22,1,.36,1)}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
 <header><div class="nav">
-<a class="logo" href="#" onclick="show('home');return false"><span class="mark">✉</span>Temp<span>Mail</span></a>
+<a class="logo" href="#" onclick="show('home');return false" aria-label="Temp Mail home"><span class="mark"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Temp Mail logo"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset=".55" stop-color="#9333ea"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#lg)"/><path d="M12 20h40a2 2 0 0 1 2 2v20a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2V22a2 2 0 0 1 2-2z" fill="#fff"/><path d="M11 21l21 15L53 21" fill="none" stroke="#7c3aed" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="47" cy="45" r="10" fill="#f59e0b" stroke="#fff" stroke-width="3"/><path d="M47 39v6l4.5 3" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="word">Temp<b>Mail</b><small>Free · Instant · Private</small></span></a>
 <nav>
 <a href="#" onclick="show('home');return false" data-i="home">Home</a>
 <a href="#" onclick="show('ten');return false">10 Minute Mail</a>
@@ -190,6 +220,7 @@ body.dark .card,body.dark .feat,body.dark .step,body.dark .faq details,body.dark
 <h1 data-i="h1">Your Free <em>Temp Mail</em> Address</h1>
 <p data-i="sub">Disposable temporary email — no registration, no password. Copy it, receive OTP codes &amp; verification emails, stay spam-free.</p>
 <div class="trust"><span>⚡ Instant Address</span><span>🛡️ No Personal Data</span><span>📩 OTP Ready</span><span>🌙 Dark Mode</span><span>🇵🇰 اردو Included</span></div>
+<div><span class="stamp">✉ TEMP MAIL · FREE FOREVER · NO SIGN-UP</span></div>
 </div>
 
 <div class="card main">
@@ -305,7 +336,7 @@ body.dark .card,body.dark .feat,body.dark .step,body.dark .faq details,body.dark
 <p>Temp Mail is designed so we know as little about you as possible. We do not ask for your name, phone number or real email address, and there is no account or password.</p>
 <h2>What we store</h2>
 <ul><li>Your current and previous temporary addresses are stored only in your own browser (local storage) so History works.</li>
-<li>Emails sent to a temporary address are stored on our mail server only long enough for you to read them, then deleted automatically (within 12 hours).</li>
+<li>Emails sent to a temporary address are stored on our mail server only long enough for you to read them, then deleted automatically (within 24 hours).</li>
 <li>Anyone who knows a temporary address can read its inbox — never use it for sensitive accounts.</li></ul>
 <h2>Cookies &amp; ads</h2>
 <p>We may use cookies for basic preferences (theme, language) and, in future, for advertising (such as Google AdSense) which may use cookies to show relevant ads. You can block cookies in your browser settings.</p>
@@ -325,6 +356,14 @@ body.dark .card,body.dark .feat,body.dark .step,body.dark .faq details,body.dark
 <li>The service is provided "as is", free of charge, without warranties.</li>
 </ul>
 </div></section>
+
+<!-- DISCLAIMER -->
+<section class="page" id="page-disclaimer"><div class="card article">
+<h2>Disclaimer</h2>
+<p>Temp Mail is a free temporary email tool provided for privacy, testing and convenience. Addresses are disposable by design: they expire automatically, messages are deleted, and anyone who knows an address can read its inbox.</p>
+<p>Never use a temporary address for banking, government services, medical, legal or any account you may need to recover later. We are not responsible for lost messages, blocked domains, or accounts created with temporary addresses.</p>
+<p>All articles on this website are original and written for general information. External services mentioned remain the property of their owners.</p>
+</div></section>
 </main>
 
 <footer>
@@ -336,6 +375,7 @@ body.dark .card,body.dark .feat,body.dark .step,body.dark .faq details,body.dark
 <a href="#" onclick="show('contact');return false">Contact</a>
 <a href="#" onclick="show('privacy');return false">Privacy Policy</a>
 <a href="#" onclick="show('terms');return false">Terms</a>
+<a href="#" onclick="show('disclaimer');return false">Disclaimer</a>
 </nav>
 <div>© <span id="yr"></span> Temp Mail — Free Disposable Temporary Email · Inbox powered by <a href="https://1sec.email" target="_blank" rel="noopener">1sec.email</a></div>
 </footer>
