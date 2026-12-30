@@ -294,7 +294,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
 <a href="#" onclick="show('about');return false" data-i="about">About</a>
 <a href="#" onclick="show('contact');return false" data-i="contact">Contact</a>
 </nav>
-<button class="iconbtn" id="installBtn" title="Install App">📲 Install</button><a class="iconbtn" style="text-decoration:none" href="https://github.com/tempmailnow/tempmailnow.github.io/releases/download/v1.1.0/TempMail-PC.zip" title="Download PC Software">💻 PC Software</a><select id="langsel" class="iconbtn" aria-label="Language" onchange="setLang(this.value)" style="max-width:132px"></select>
+<button class="iconbtn" id="installBtn" title="Install App">📲 Install</button><a class="iconbtn" style="text-decoration:none" href="https://github.com/tempmailnow/tempmailnow.github.io/releases/download/v1.1.0/TempMail-Setup.exe" title="Download PC Software">💻 PC Software</a><select id="langsel" class="iconbtn" aria-label="Language" onchange="setLang(this.value)" style="max-width:132px"></select>
 <button class="iconbtn" onclick="toggleDark()" id="darkbtn">🌙</button>
 </div></header>
 
@@ -418,11 +418,41 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
 <div class="card article" id="blogpost" style="display:none"></div>
 </section>
 
+<!-- SITEMAP -->
+<section class="page" id="page-sitemap"><div class="card article">
+<h2>Sitemap</h2>
+<ul>
+<li><a href="#" onclick="show('home');return false">Home — Free Temp Mail Address</a></li>
+<li><a href="#" onclick="show('ten');return false">10 Minute Mail</a></li>
+<li><a href="#" onclick="show('blog');return false">Blog</a></li>
+<li><a href="#" onclick="show('about');return false">About Us</a></li>
+<li><a href="#" onclick="show('contact');return false">Contact Us</a></li>
+<li><a href="#" onclick="show('privacy');return false">Privacy Policy</a></li>
+<li><a href="#" onclick="show('terms');return false">Terms of Service</a></li>
+<li><a href="#" onclick="show('disclaimer');return false">Disclaimer</a>
+<a href="#" onclick="show('sitemap');return false">Sitemap</a></li>
+<li><a href="https://github.com/tempmailnow/tempmailnow.github.io/releases/download/v1.1.0/TempMail-Setup.exe">PC Software (TempMail-Setup.exe)</a></li>
+<li><a href="/sitemap.xml">XML Sitemap</a></li>
+</ul>
+</div></section>
+
 <!-- ABOUT -->
 <section class="page" id="page-about"><div class="card article">
 <h2>About Temp Mail</h2>
 <p>Temp Mail is a free disposable temporary email service built for everyone who is tired of spam. Every day, websites ask for your email address before giving you a download, a trial or a verification code — and then your real inbox fills with newsletters you never wanted.</p>
 <p>With Temp Mail you get a working temporary address instantly, with no registration and no personal data. Your address auto-changes every 10 minutes, you can change or randomize it anytime, and no history is kept and no address data is stored. Messages are kept only briefly and then deleted automatically.</p>
+<h2>What Temp Mail gives you</h2>
+<ul>
+<li>Instant human-name addresses (ali.haider42 style), unlimited for every visitor</li>
+<li>Real live inbox for OTP codes and verification links, shown big with Copy</li>
+<li>Auto-change every 10 minutes — refreshing the page does not change your address before its time ends</li>
+<li>Random, Change and Delete anytime; two free domains: @1sec.email and @maildrop.cc</li>
+<li>Centered QR code, 10 Minute Mail, 22 languages, dark mode</li>
+<li>Installable mobile app and free Windows PC software (TempMail-Setup.exe)</li>
+<li>No registration, no password, no history, no stored address data</li>
+</ul>
+<h2>Our promise</h2>
+<p>Temp Mail is 100% free and honest: no fake counters, no fake reviews, no hidden charges. Inbox delivery is powered by 1sec.email and maildrop.cc. Some websites block temporary domains — if a code never arrives, press Random or switch domain and try again.</p>
 <p>Temp Mail is receive-only: you can read OTP codes and verification emails, but you cannot send mail from a temporary address. Please never use it for banking or accounts you will need to recover in the future.</p>
 </div></section>
 
@@ -483,7 +513,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
 <a href="#" onclick="show('home');return false">Home</a>
 <a href="#" onclick="show('ten');return false">10 Minute Mail</a>
 <a href="#" onclick="show('blog');return false">Blog</a>
-<a href="https://github.com/tempmailnow/tempmailnow.github.io/releases/download/v1.1.0/TempMail-PC.zip">💻 PC Software</a>
+<a href="https://github.com/tempmailnow/tempmailnow.github.io/releases/download/v1.1.0/TempMail-Setup.exe">💻 PC Software</a>
 </nav></div>
 <div><h4>Company</h4><nav>
 <a href="#" onclick="show('about');return false">About Us</a>
@@ -562,7 +592,9 @@ const FIRST_NAMES=['ali', 'ahmed', 'muhammad', 'fatima', 'ayesha', 'hassan', 'hu
 const LAST_NAMES=['haider', 'khan', 'ahmed', 'ali', 'hussain', 'shah', 'malik', 'chaudhry', 'sheikh', 'qureshi', 'ansari', 'farooqi', 'siddiqui', 'rashid', 'iqbal', 'aslam', 'akhtar', 'mahmood', 'azam', 'sharif', 'butt', 'mirza', 'baig', 'syed', 'hashmi', 'rizvi', 'zaidi', 'abbas', 'raza', 'naqvi', 'jafri', 'smith', 'johnson', 'brown', 'taylor', 'miller', 'davis', 'garcia', 'rodriguez', 'wilson', 'martinez', 'anderson', 'thomas', 'hernandez', 'moore', 'martin', 'jackson', 'thompson', 'white', 'lopez', 'lee', 'gonzalez', 'harris', 'clark', 'lewis', 'robinson', 'walker', 'perez', 'hall', 'young', 'allen', 'sanchez', 'wright', 'king', 'scott', 'green', 'baker', 'adams', 'nelson', 'hill', 'ramirez', 'campbell', 'mitchell', 'carter', 'roberts', 'gomez', 'phillips', 'evans', 'turner', 'diaz', 'parker', 'cruz', 'edwards', 'collins', 'reyes', 'stewart', 'morris', 'morales', 'murphy', 'cook', 'rogers', 'gutierrez', 'ortiz', 'morgan', 'cooper', 'peterson', 'bailey', 'reed', 'kelly', 'howard', 'ramos', 'kim', 'cox', 'ward', 'richardson', 'watson', 'brooks', 'chavez', 'wood', 'james', 'bennett', 'gray', 'mendoza', 'ruiz', 'hughes', 'price', 'alvarez', 'castillo', 'sanders', 'patel', 'myers', 'long', 'ross', 'foster', 'jimenez', 'powell', 'jenkins', 'perry', 'russell', 'sullivan', 'bell', 'coleman', 'butler', 'henderson', 'barnes', 'gonzales', 'fisher', 'vasquez', 'simmons', 'romero', 'jordan', 'patterson', 'alexander', 'hamilton', 'graham', 'reynolds', 'griffin', 'wallace', 'moreno', 'west', 'cole', 'hayes', 'bryant', 'herrera', 'gibson', 'ellis', 'tran', 'medina', 'aguilar', 'stevens', 'murray', 'ford', 'marshall', 'owens', 'mcdonald', 'harrison', 'ruiz', 'kennedy', 'wells', 'alvarez', 'woods', 'mendoza', 'castillo', 'olson', 'webb', 'washington', 'tucker', 'freeman', 'burns', 'henry', 'vasquez', 'snyder', 'crawford', 'jimenez', 'vargas', 'fowler', 'bowen', 'brewer', 'hoffman', 'carlson', 'silva', 'pearson', 'holland', 'douglas', 'fleming', 'jensen', 'vargas', 'byrd', 'davidson', 'hopkins', 'keller', 'terry', 'hale', 'lyons', 'jensen', 'carlson', 'silva', 'pearson', 'holland', 'douglas', 'fleming'];
 function randUser(){const a=FIRST_NAMES[Math.floor(Math.random()*FIRST_NAMES.length)],b=LAST_NAMES[Math.floor(Math.random()*LAST_NAMES.length)],n=Math.floor(10+Math.random()*90);return a+"."+b+n}
 function makeAddr(){return randUser()+"@"+DOMAINS[0]}
-function save(){/* No history, no stored addresses: clean by design (Ali, 30 Dec) */ try{localStorage.removeItem("tm_addr");localStorage.removeItem("tm_history");localStorage.removeItem("tm_deadline");localStorage.removeItem("tm_contact")}catch(e){}}
+function save(){/* No history. Current address kept only for this tab session so refresh does not change it before its 10 minutes end (Ali, 30 Dec). */
+ try{localStorage.removeItem("tm_addr");localStorage.removeItem("tm_history");localStorage.removeItem("tm_deadline");localStorage.removeItem("tm_contact");
+ sessionStorage.setItem("tm_cur",current);sessionStorage.setItem("tm_dl",deadline)}catch(e){}}
 function setAddr(a,resetTimer=true){
  current=a;
  history=[];
@@ -662,12 +694,17 @@ const POSTS=[
 {t:"How to Sign Up Anywhere Without Your Real Email",d:"Almost every app and website now demands an email address before letting you in. If you are only testing a service, giving your real address means marketing mail, tracking and one more account tied to your identity.\n\nHere is the safe way: open Temp Mail, copy your temporary address, and paste it into the sign-up form. When the verification email arrives, it appears in your Temp Mail inbox automatically — open it, copy the OTP code or click the confirmation link, and you are in. No registration, no password, no personal data.\n\nOne warning: never use a temporary address for banking, government services or any account you may need to recover later. Temporary inboxes expire by design, and anyone who knows the address can read it. For everything else — trials, downloads, forums, testing — it is the fastest, safest way to sign up."},
 {t:"Temporary Email for Developers: Testing Sign-Up Flows",d:"If you build websites or apps, you test registration, OTP and password-reset flows again and again — and you cannot create a fresh Gmail account for every test run.\n\nTemp Mail is made for this. Each visit gives you a working disposable inbox that receives real email within seconds, shows the OTP code big with a one-tap Copy button, and lets you generate a new address with Random or set your own name with Change. No history is kept, so every test starts clean.\n\nBecause there is no sign-up, a full test cycle — generate address, register on your staging site, read the code, verify — takes under a minute. It is free, instant and works on mobile and desktop."}
 ];
-document.getElementById("bloglist").innerHTML=POSTS.map((p,i)=>`<div class="card"><h2 style="font-size:21px">${p.t}</h2><p style="color:var(--muted);margin:10px 0">${p.d.split("\n")[0].slice(0,160)}…</p><button class="btn btn-primary" onclick="openPost(${i})">Read More</button></div>`).join("");
-function openPost(i){const el=document.getElementById("blogpost");el.style.display="block";el.innerHTML=`<h2>${POSTS[i].t}</h2>`+POSTS[i].d.split("\n\n").map(x=>`<p>${esc(x).replace(/\n/g,"<br>")}</p>`).join("");el.scrollIntoView({behavior:"smooth"})}
+document.getElementById("bloglist").innerHTML=POSTS.map((p,i)=>`<div class="card" style="overflow:hidden;padding:0"><img src="images/blog-${i+1}.png" alt="${p.t}" width="800" height="420" loading="lazy" style="width:100%;height:auto;display:block"><div style="padding:20px"><h2 style="font-size:21px">${p.t}</h2><p style="color:var(--muted);margin:10px 0">${p.d.split("\n")[0].slice(0,160)}…</p><button class="btn btn-primary" onclick="openPost(${i})">Read More</button></div></div>`).join("");
+function openPost(i){document.getElementById("bloglist").style.display="none";const el=document.getElementById("blogpost");el.style.display="block";
+ el.innerHTML=`<button class="btn btn-ghost" onclick="closePost()">← Back to Blog</button><img src="images/blog-${i+1}.png" alt="${POSTS[i].t}" width="800" height="420" style="width:100%;height:auto;border-radius:16px;margin:16px 0"><h2>${POSTS[i].t}</h2>`+POSTS[i].d.split("\n\n").map(x=>`<p>${esc(x).replace(/\n/g,"<br>")}</p>`).join("")+`<button class="btn btn-primary" onclick="closePost()">← Back to Blog</button>`;
+ window.scrollTo(0,0);document.title=POSTS[i].t+" — Temp Mail Blog"}
+function closePost(){document.getElementById("blogpost").style.display="none";document.getElementById("bloglist").style.display="";document.title="Temp Mail — Free Disposable Temporary Email Address";window.scrollTo(0,0)}
 
 try{const fl=document.getElementById("foot-logo");const hl=document.querySelector("header svg");if(fl&&hl)fl.innerHTML=hl.outerHTML}catch(e){}
 document.getElementById("yr").textContent=new Date().getFullYear();
-if(!current||!current.endsWith("@1sec.email")||!deadline||deadline<Date.now()||deadline-Date.now()>AUTO_SEC*1000){setAddr(makeAddr())}
+try{const _c=sessionStorage.getItem("tm_cur"),_d=+sessionStorage.getItem("tm_dl")||0;
+ if(_c&&_d>Date.now()&&_d-Date.now()<=AUTO_SEC*1000){current=_c;deadline=_d;document.getElementById("addr").textContent=_c;refreshInbox()}
+ else setAddr(makeAddr())}catch(e){setAddr(makeAddr())}
 else{document.getElementById("addr").textContent=current;if(!history.includes(current))history=[current,...history];save()}
 document.getElementById("langsel").innerHTML=Object.entries(LANG_NAMES).map(([k,v])=>`<option value="${k}">🌐 ${v}</option>`).join("");
 applyLang();
