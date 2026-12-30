@@ -1,0 +1,15 @@
+# Temp Mail — Free Disposable Temporary Email
+
+> Free disposable temporary email service at https://tempmailnow.github.io/ with instant human-name addresses (for example ali.haider42@1sec.email), a real live inbox for OTP codes and verification emails, auto-change every 10 minutes, two free domains (@1sec.email and @maildrop.cc), 22 languages, an installable mobile app and free Windows PC software. No registration, no password, no history, no stored address data.
+
+## Main pages
+- [Temp Mail home](https://tempmailnow.github.io/): instant temporary address, live OTP inbox, Random/Change/Delete, QR code, 10 Minute Mail, blog, about, contact, privacy, terms, disclaimer.
+- [GitHub repository](https://github.com/tempmailnow/tempmailnow.github.io): source code, README, releases and PC software download.
+- [PC software release](https://github.com/tempmailnow/tempmailnow.github.io/releases/tag/v1.1.0): TempMail-PC.zip for Windows.
+
+## Key facts
+- Receive-only service for OTP codes, verification links, sign-ups and downloads.
+- Addresses auto-change every 10 minutes; users can also change them anytime.
+- Messages auto-delete within 24 hours; no history is kept.
+- Inbox powered by 1sec.email and maildrop.cc.
+- Not for banking or accounts that must be recovered later.
