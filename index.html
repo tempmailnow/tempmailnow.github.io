@@ -292,6 +292,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
 .iconbtn{white-space:nowrap;padding:8px 12px;font-size:13px;flex:none}
 #langsel{max-width:118px}
 @media(max-width:1080px){.nav{flex-wrap:wrap;justify-content:center}.nav nav{margin-inline-start:0;flex-wrap:wrap;justify-content:center}}
+@keyframes spin{to{transform:rotate(360deg)}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Temp Mail — Free Disposable Temporary Email","applicationCategory":"UtilitiesApplication","operatingSystem":"Web, Android, Windows","url":"https://tempmailnow.github.io/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free disposable temporary email with human-name addresses, real OTP inbox, auto-change every 10 minutes, two free domains, 22 languages, no history.","featureList":"Instant address, OTP inbox, verification links, auto-change 10 minutes, Random/Change/Delete, QR code, 10 Minute Mail, 22 languages, mobile app, PC software, dark mode, no history"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://tempmailnow.github.io/#website", "url": "https://tempmailnow.github.io/", "name": "Temp Mail", "alternateName": "Temp Mail \u2014 Free Disposable Temporary Email", "inLanguage": "en", "publisher": {"@id": "https://tempmailnow.github.io/#org"}}, {"@type": "Organization", "@id": "https://tempmailnow.github.io/#org", "name": "Temp Mail", "url": "https://tempmailnow.github.io/", "logo": "https://tempmailnow.github.io/images/og-default.png", "sameAs": ["https://github.com/tempmailnow/tempmailnow.github.io"]}]}</script>
@@ -662,6 +663,8 @@ function closeDlg(id){document.getElementById(id).close()}
 
 async function refreshInbox(){
  const box=document.getElementById("inbox");
+ document.querySelectorAll('[data-i="refresh"]').forEach(b=>{b.dataset.old=b.innerHTML;b.innerHTML='<span style="display:inline-block;animation:spin 0.8s linear infinite">↻</span> Refreshing…';b.disabled=true;b.style.opacity=.75});
+ const doneRefresh=()=>document.querySelectorAll('[data-i="refresh"]').forEach(b=>{if(b.dataset.old)b.innerHTML=b.dataset.old;b.disabled=false;b.style.opacity=1});
  if(!current)return;
  try{
   let msgs=[];
@@ -675,7 +678,7 @@ async function refreshInbox(){
    const data=await r.json();
    msgs=data.messages||data||[];
   }
-  if(!msgs.length){box.innerHTML='<div class="empty"><div class="big">📭</div><p>'+(t("empty")||"No messages yet. Your inbox refreshes automatically.")+'</p></div>';return}
+  if(!msgs.length){doneRefresh();box.innerHTML='<div class="empty"><div class="big">📭</div><p>'+(t("empty")||"No messages yet. Your inbox refreshes automatically.")+'</p></div>';return}
   box.innerHTML=msgs.map(m=>{
    const rawBody=String(m.text||m.body||m.snippet||"");
    let code=(m.extracted&&m.extracted.otp)||"";
@@ -686,7 +689,8 @@ async function refreshInbox(){
    const vlink=vurl?`<a class="vlink" href="${esc(vurl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">✅ Verify / Confirm — Open Link</a>`:"";
    const bodyHtml=esc(rawBody).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">$1</a>');
    return `<div class="msg" onclick="this.classList.toggle('open')"><div class="from">${esc(m.from||m.fromAddress||m.sender||"")}</div><div class="subj">${esc(m.subject||"(no subject)")} · ${esc(m.receivedAt||m.date||"")}</div>${otp}${vlink}<div class="body">${bodyHtml}</div></div>`}).join("");
- }catch(e){}
+ doneRefresh();
+ }catch(e){doneRefresh()}
 }
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 setInterval(refreshInbox,15000);
