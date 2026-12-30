@@ -8,8 +8,19 @@
 
 Mirror (same website on Cloudflare): https://tempmailnow-74d.pages.dev/
 
+## 🔗 All Links — Separate & Clear
+
+| What | Link |
+|---|---|
+| 🌐 **Website** | https://tempmailnow.github.io/ |
+| 🪞 Mirror website | https://tempmailnow-74d.pages.dev/ |
+| 💻 **PC Software download (Windows)** | https://github.com/tempmailnow/tempmailnow.github.io/releases/download/v1.1.0/TempMail-Setup.exe |
+| 📱 **Mobile app** | Open https://tempmailnow.github.io/ on your phone → tap **Install** |
+| 📦 All releases | https://github.com/tempmailnow/tempmailnow.github.io/releases |
+| 🗺️ Sitemap | https://tempmailnow.github.io/sitemap.xml |
+
+💻 **PC software:** download **TempMail-Setup.exe**, double-click, one-click install with Temp Mail logo — desktop shortcut included, no CMD.
 📱 **Mobile app:** open the website on your phone and tap **Install** — Temp Mail installs like a real app.
-💻 **PC software:** download **TempMail-PC.zip** from the [Releases](https://github.com/tempmailnow/tempmailnow.github.io/releases) — unzip, run `Install.bat` (or just `TempMail.exe`).
 
 ---
 
