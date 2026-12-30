@@ -31,7 +31,7 @@
 {"@context":"https://schema.org","@type":"WebApplication","name":"Temp Mail","url":"https://tempmailnow.github.io/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free disposable temporary email address generator. No registration, receive OTP codes and verification emails, address auto-changes every 10 minutes."}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Temp Mail really free?","acceptedAnswer":{"@type":"Answer","text":"Yes, completely free with no registration and no password."}},{"@type":"Question","name":"How long does my temp mail address last?","acceptedAnswer":{"@type":"Answer","text":"The address auto-changes every 10 minutes; previous addresses stay in History up to 25 so a waiting OTP is never lost."}},{"@type":"Question","name":"Can I receive OTP codes with Temp Mail?","acceptedAnswer":{"@type":"Answer","text":"Yes. Copy your temporary address, paste it on the website, and the OTP email appears in your inbox automatically."}}]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Temp Mail really free?","acceptedAnswer":{"@type":"Answer","text":"Yes, completely free with no registration and no password."}},{"@type":"Question","name":"How long does my temp mail address last?","acceptedAnswer":{"@type":"Answer","text":"The address auto-changes every 10 minutes; no history is kept and no address data is stored."}},{"@type":"Question","name":"Can I receive OTP codes with Temp Mail?","acceptedAnswer":{"@type":"Answer","text":"Yes. Copy your temporary address, paste it on the website, and the OTP email appears in your inbox automatically."}}]}
 </script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%236d28d9'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>T</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -94,7 +94,7 @@ body.dark .notice{background:#3a2f10;color:#fde68a;border-color:#6b5518}
 .article h2{margin:22px 0 8px}
 .article p{margin:10px 0;color:var(--muted)}
 .article li{margin-inline-start:22px;color:var(--muted)}
-dialog{border:none;border-radius:18px;padding:0;max-width:440px;width:92vw;background:var(--card);color:var(--text);box-shadow:var(--shadow)}
+dialog{margin:auto;position:fixed;inset:0;height:fit-content;border:none;border-radius:18px;padding:0;max-width:440px;width:92vw;background:var(--card);color:var(--text);box-shadow:var(--shadow)}
 dialog::backdrop{background:rgba(10,5,30,.55)}
 .dlg{padding:24px}
 .dlg h3{font-size:20px;margin-bottom:14px}
@@ -240,7 +240,7 @@ img,svg,video{max-width:100%}
 <a href="#" onclick="show('about');return false" data-i="about">About</a>
 <a href="#" onclick="show('contact');return false" data-i="contact">Contact</a>
 </nav>
-<button class="iconbtn" id="installBtn" title="Install App">📲 Install</button><select id="langsel" class="iconbtn" aria-label="Language" onchange="setLang(this.value)" style="max-width:132px"></select>
+<button class="iconbtn" id="installBtn" title="Install App">📲 Install</button><a class="iconbtn" style="text-decoration:none" href="https://github.com/tempmailnow/tempmailnow.github.io/releases/download/v1.1.0/TempMail-PC.zip" title="Download PC Software">💻 PC Software</a><select id="langsel" class="iconbtn" aria-label="Language" onchange="setLang(this.value)" style="max-width:132px"></select>
 <button class="iconbtn" onclick="toggleDark()" id="darkbtn">🌙</button>
 </div></header>
 
@@ -267,7 +267,6 @@ img,svg,video{max-width:100%}
 <button class="btn btn-ghost" onclick="randomAddr()" data-i="random">🎲 Random</button>
 <button class="btn btn-ghost" onclick="openChange()" data-i="change">✏️ Change</button>
 <button class="btn btn-ghost" onclick="openQR()">▦ QR Code</button>
-<button class="btn btn-ghost" onclick="openHistory()" data-i="history">🕘 History</button>
 <button class="btn btn-ghost" onclick="deleteAddr()" data-i="del">🗑 Delete</button>
 </div>
 <div class="notice" id="mailnotice" style="background:#dcfce7;color:#166534;border-color:#86efac">✅ <span data-i="notice">Inbox is LIVE — real OTP and verification emails will arrive here automatically. Keep this tab open and press Refresh if needed.</span></div>
@@ -284,7 +283,7 @@ img,svg,video{max-width:100%}
 <div class="features">
 <div class="feat"><div class="ic">⚡</div><h3 data-i="f1t">Instant &amp; Free</h3><p data-i="f1">A fresh temporary email address the second you open the page. No sign-up, no password, no personal data — ever.</p></div>
 <div class="feat"><div class="ic">🛡️</div><h3 data-i="f2t">Private &amp; Safe</h3><p data-i="f2">Keep your real inbox clean. Use Temp Mail for OTP codes, sign-ups and downloads, and leave spam behind.</p></div>
-<div class="feat"><div class="ic">⏱️</div><h3 data-i="f3t">Auto-Change Every 10 Minutes</h3><p data-i="f3">Your address refreshes automatically every 10 minutes, or change it yourself anytime. Old addresses stay in History so a waiting OTP is never lost.</p></div>
+<div class="feat"><div class="ic">⏱️</div><h3 data-i="f3t">Auto-Change Every 10 Minutes</h3><p data-i="f3">Your address refreshes automatically every 10 minutes, or change it yourself anytime. No history is kept and no address data is stored — clean and private.</p></div>
 <div class="feat"><div class="ic">📱</div><h3 data-i="f4t">Works Everywhere</h3><p data-i="f4">Mobile, tablet or computer — copy in one tap, scan the QR code, dark mode and Urdu included.</p></div>
 </div>
 
@@ -299,7 +298,7 @@ img,svg,video{max-width:100%}
 <h2 class="sec">Frequently Asked Questions</h2>
 <div class="faq">
 <details><summary>Is Temp Mail really free?</summary><p>Yes — completely free, no registration and no password. We keep it free with a few ads.</p></details>
-<details><summary>How long does my address last?</summary><p>Your address auto-changes every 10 minutes to stay fresh, and you can change or randomize it anytime. Previous addresses stay in History (up to 25) so a waiting OTP is never lost. Messages are deleted automatically within 24 hours.</p></details>
+<details><summary>How long does my address last?</summary><p>Your address auto-changes every 10 minutes to stay fresh, and you can change or randomize it anytime. No history is kept and no address data is stored. Messages are deleted automatically within 24 hours.</p></details>
 <details><summary>Can I send email from Temp Mail?</summary><p>No — Temp Mail is receive-only, built for OTP codes and verification emails. This also stops abuse and keeps our domains clean.</p></details>
 <details><summary>Why did a website reject my address?</summary><p>Some websites block known temporary email domains. Press Random for a fresh address and try again, or use your real email for that one site.</p></details>
 <details><summary>Is it safe for banking or important accounts?</summary><p>No. Anyone who knows a temporary address can read its inbox, and addresses expire. Never use Temp Mail for banking or accounts you must recover later.</p></details>
@@ -349,7 +348,7 @@ img,svg,video{max-width:100%}
 <section class="page" id="page-about"><div class="card article">
 <h2>About Temp Mail</h2>
 <p>Temp Mail is a free disposable temporary email service built for everyone who is tired of spam. Every day, websites ask for your email address before giving you a download, a trial or a verification code — and then your real inbox fills with newsletters you never wanted.</p>
-<p>With Temp Mail you get a working temporary address instantly, with no registration and no personal data. Your address auto-changes every 10 minutes, you can change or randomize it anytime, and your previous addresses stay in History so a waiting OTP code is never lost. Messages are kept only briefly and then deleted automatically.</p>
+<p>With Temp Mail you get a working temporary address instantly, with no registration and no personal data. Your address auto-changes every 10 minutes, you can change or randomize it anytime, and no history is kept and no address data is stored. Messages are kept only briefly and then deleted automatically.</p>
 <p>Temp Mail is receive-only: you can read OTP codes and verification emails, but you cannot send mail from a temporary address. Please never use it for banking or accounts you will need to recover in the future.</p>
 </div></section>
 
@@ -368,7 +367,7 @@ img,svg,video{max-width:100%}
 <h2>Privacy Policy</h2>
 <p>Temp Mail is designed so we know as little about you as possible. We do not ask for your name, phone number or real email address, and there is no account or password.</p>
 <h2>What we store</h2>
-<ul><li>Your current and previous temporary addresses are stored only in your own browser (local storage) so History works.</li>
+<ul><li>We keep no history: your temporary addresses are not stored in your browser or on our servers.</li>
 <li>Emails sent to a temporary address are stored on our mail server only long enough for you to read them, then deleted automatically (within 24 hours).</li>
 <li>Anyone who knows a temporary address can read its inbox — never use it for sensitive accounts.</li></ul>
 <h2>Cookies &amp; ads</h2>
@@ -423,12 +422,6 @@ img,svg,video{max-width:100%}
 <button class="btn btn-primary" onclick="applyChange()" data-i="apply">Use This Address</button></div>
 </div></dialog>
 
-<dialog id="dlg-history"><div class="dlg">
-<h3 data-i="history">🕘 History</h3>
-<input id="hist-search" placeholder="Search…" oninput="renderHistory()">
-<div id="hist-list"></div>
-<div class="btnrow" style="justify-content:flex-end"><button class="btn btn-ghost" onclick="closeDlg('dlg-history')" data-i="close">Close</button></div>
-</div></dialog>
 
 <dialog id="dlg-qr"><div class="dlg" style="text-align:center">
 <h3>QR Code</h3><div id="qrcode"></div>
@@ -451,9 +444,9 @@ const MAIL_API = "https://1sec.email/api/v1"; /* free inbox API, CORS open, no k
 const DOMAINS = ["1sec.email","maildrop.cc"];
 const TEN_MIN = 600; const AUTO_SEC = 600; // home address auto-changes every 10 minutes (Ali confirmed 30 Dec)
 let lang = localStorage.getItem("tm_lang") || "en";
-let current = localStorage.getItem("tm_addr") || "";
-let history = JSON.parse(localStorage.getItem("tm_history") || "[]");
-let deadline = +(localStorage.getItem("tm_deadline") || 0);
+let current = "";
+let history = [];
+let deadline = 0;
 let addr10 = "", deadline10 = 0;
 
 const I18N = {
@@ -478,14 +471,14 @@ function setLang(v){lang=v;localStorage.setItem("tm_lang",lang);applyLang()}
 function toggleDark(){document.body.classList.toggle("dark");localStorage.setItem("tm_dark",document.body.classList.contains("dark")?"1":"");document.getElementById("darkbtn").textContent=document.body.classList.contains("dark")?"☀️":"🌙"}
 if(localStorage.getItem("tm_dark")){document.body.classList.add("dark");document.getElementById("darkbtn").textContent="☀️"}
 
-const NICE_A=["happy","bright","golden","silver","blue","green","royal","swift","brave","calm","fresh","lucky","magic","noble","proud","quick","smart","solar","urban","vivid","amber","coral","crystal","diamond","emerald","gentle","honest","ivory","jade","kind","lunar","merry","ocean","pearl","ruby","silent","solar","sunny","velvet","violet","winter","young","zesty","active","bold","clever","dream","eager","fancy","glory","honey","ideal","jolly","keen","lively","mighty","neat","opal","prime","quiet","rapid","shiny","tender","ultra","vast","warm","wise","zeal"];
-const NICE_B=["tiger","eagle","river","falcon","lion","panda","wolf","hawk","bear","fox","deer","horse","cobra","shark","whale","zebra","koala","lynx","otter","raven","viper","bison","camel","dolphin","elephant","flamingo","giraffe","heron","ibex","jaguar","kestrel","leopard","moose","narwhal","ocelot","penguin","quail","rhino","stallion","turtle","unicorn","vulture","walrus","yak","badger","cheetah","dragon","elk","ferret","gorilla","hyena","iguana","jackal","kiwi","lemur","marmot","newt","osprey","puma","quokka","raccoon","sable","tapir","urchin","vole","wombat","xerus","yellowbird","zorilla"];
-function randUser(){const a=NICE_A[Math.floor(Math.random()*NICE_A.length)],b=NICE_B[Math.floor(Math.random()*NICE_B.length)],n=Math.floor(100+Math.random()*900);return a+"."+b+n}
+const FIRST_NAMES=['ali', 'ahmed', 'muhammad', 'fatima', 'ayesha', 'hassan', 'hussain', 'usman', 'omar', 'bilal', 'hamza', 'zainab', 'maryam', 'khadija', 'ibrahim', 'yusuf', 'adam', 'noor', 'sara', 'amina', 'john', 'michael', 'david', 'james', 'robert', 'mary', 'anna', 'emma', 'olivia', 'sophia', 'liam', 'noah', 'lucas', 'mia', 'ava', 'ethan', 'lucas', 'amelia', 'harper', 'evelyn', 'henry', 'leo', 'jack', 'ella', 'grace', 'chloe', 'daniel', 'samuel', 'benjamin', 'alexander', 'victoria', 'isabella', 'charlotte', 'oliver', 'george', 'arthur', 'harry', 'oscar', 'alfie', 'freya', 'ivy', 'florence', 'willow', 'lily', 'ruby', 'evie', 'elena', 'sofia', 'mateo', 'lucia', 'hugo', 'martin', 'pablo', 'carmen', 'diego', 'valeria', 'santiago', 'camila', 'fernando', 'alejandro', 'gabriel', 'rafael', 'lucas', 'pedro', 'joao', 'maria', 'ana', 'francisco', 'antonio', 'carlos', 'paulo', 'fernanda', 'juliana', 'marcos', 'patricia', 'hans', 'peter', 'thomas', 'andreas', 'stefan', 'julia', 'laura', 'lena', 'marie', 'sophie', 'pierre', 'jean', 'michel', 'alain', 'philippe', 'nicolas', 'christophe', 'isabelle', 'sylvie', 'catherine', 'ivan', 'dmitry', 'sergey', 'andrey', 'alexey', 'mikhail', 'elena', 'olga', 'natalia', 'tatiana', 'ekaterina', 'anna', 'maria', 'ahmet', 'mehmet', 'mustafa', 'emre', 'burak', 'ayse', 'fatma', 'emine', 'hatice', 'zeynep', 'elif', 'meryem', 'budi', 'agus', 'slamet', 'joko', 'siti', 'dewi', 'rina', 'ani', 'fitri', 'rahul', 'amit', 'rajesh', 'suresh', 'priya', 'anjali', 'kavita', 'sunita', 'arjun', 'vikram', 'rohit', 'sneha', 'pooja', 'neha', 'wei', 'lei', 'na', 'min', 'jing', 'qiang', 'yang', 'yan', 'jie', 'tao', 'ming', 'chao', 'xiu', 'hua', 'yuki', 'hiroshi', 'takashi', 'kenji', 'satoshi', 'yoko', 'keiko', 'akiko', 'minjun', 'jihoon', 'seoyeon', 'jiyoon', 'hyun', 'taehyung', 'ahmed', 'mohamed', 'mahmoud', 'mostafa', 'fatma', 'mariam', 'nour', 'salma', 'youssef', 'karim', 'tariq', 'layla', 'rana', 'dina', 'huda', 'samer', 'rami', 'nadia', 'leila', 'amir', 'reza', 'mohammad', 'ali', 'hossein', 'mehdi', 'zahra', 'fatemeh', 'maryam', 'sara', 'niloofar', 'arslan', 'timur', 'aigerim', 'aibek', 'madina', 'zhanar', 'erlan', 'ainur', 'daniyar', 'camilla', 'alessandro', 'francesco', 'lorenzo', 'matteo', 'andrea', 'giulia', 'sofia', 'aurora', 'alice', 'ginevra', 'emma', 'giorgia', 'jakub', 'jan', 'stanislav', 'tomas', 'lukas', 'tereza', 'katerina', 'lucie', 'petra', 'martina', 'pieter', 'jan', 'sander', 'dries', 'femke', 'lotte', 'emma', 'julia', 'sophie', 'niels', 'mads', 'frederik', 'rasmus', 'mette', 'camilla', 'sofie', 'anna', 'lars', 'erik', 'anders', 'mikael', 'anna', 'maria', 'sara', 'emma', 'johan', 'per', 'magnus', 'henrik', 'kari', 'matti', 'juhani', 'anna', 'maria', 'sanna', 'minna'];
+const LAST_NAMES=['haider', 'khan', 'ahmed', 'ali', 'hussain', 'shah', 'malik', 'chaudhry', 'sheikh', 'qureshi', 'ansari', 'farooqi', 'siddiqui', 'rashid', 'iqbal', 'aslam', 'akhtar', 'mahmood', 'azam', 'sharif', 'butt', 'mirza', 'baig', 'syed', 'hashmi', 'rizvi', 'zaidi', 'abbas', 'raza', 'naqvi', 'jafri', 'smith', 'johnson', 'brown', 'taylor', 'miller', 'davis', 'garcia', 'rodriguez', 'wilson', 'martinez', 'anderson', 'thomas', 'hernandez', 'moore', 'martin', 'jackson', 'thompson', 'white', 'lopez', 'lee', 'gonzalez', 'harris', 'clark', 'lewis', 'robinson', 'walker', 'perez', 'hall', 'young', 'allen', 'sanchez', 'wright', 'king', 'scott', 'green', 'baker', 'adams', 'nelson', 'hill', 'ramirez', 'campbell', 'mitchell', 'carter', 'roberts', 'gomez', 'phillips', 'evans', 'turner', 'diaz', 'parker', 'cruz', 'edwards', 'collins', 'reyes', 'stewart', 'morris', 'morales', 'murphy', 'cook', 'rogers', 'gutierrez', 'ortiz', 'morgan', 'cooper', 'peterson', 'bailey', 'reed', 'kelly', 'howard', 'ramos', 'kim', 'cox', 'ward', 'richardson', 'watson', 'brooks', 'chavez', 'wood', 'james', 'bennett', 'gray', 'mendoza', 'ruiz', 'hughes', 'price', 'alvarez', 'castillo', 'sanders', 'patel', 'myers', 'long', 'ross', 'foster', 'jimenez', 'powell', 'jenkins', 'perry', 'russell', 'sullivan', 'bell', 'coleman', 'butler', 'henderson', 'barnes', 'gonzales', 'fisher', 'vasquez', 'simmons', 'romero', 'jordan', 'patterson', 'alexander', 'hamilton', 'graham', 'reynolds', 'griffin', 'wallace', 'moreno', 'west', 'cole', 'hayes', 'bryant', 'herrera', 'gibson', 'ellis', 'tran', 'medina', 'aguilar', 'stevens', 'murray', 'ford', 'marshall', 'owens', 'mcdonald', 'harrison', 'ruiz', 'kennedy', 'wells', 'alvarez', 'woods', 'mendoza', 'castillo', 'olson', 'webb', 'washington', 'tucker', 'freeman', 'burns', 'henry', 'vasquez', 'snyder', 'crawford', 'jimenez', 'vargas', 'fowler', 'bowen', 'brewer', 'hoffman', 'carlson', 'silva', 'pearson', 'holland', 'douglas', 'fleming', 'jensen', 'vargas', 'byrd', 'davidson', 'hopkins', 'keller', 'terry', 'hale', 'lyons', 'jensen', 'carlson', 'silva', 'pearson', 'holland', 'douglas', 'fleming'];
+function randUser(){const a=FIRST_NAMES[Math.floor(Math.random()*FIRST_NAMES.length)],b=LAST_NAMES[Math.floor(Math.random()*LAST_NAMES.length)],n=Math.floor(10+Math.random()*90);return a+"."+b+n}
 function makeAddr(){return randUser()+"@"+DOMAINS[0]}
-function save(){localStorage.setItem("tm_addr",current);localStorage.setItem("tm_history",JSON.stringify(history.slice(0,25)));localStorage.setItem("tm_deadline",deadline)}
+function save(){/* No history, no stored addresses: clean by design (Ali, 30 Dec) */ try{localStorage.removeItem("tm_addr");localStorage.removeItem("tm_history");localStorage.removeItem("tm_deadline");localStorage.removeItem("tm_contact")}catch(e){}}
 function setAddr(a,resetTimer=true){
  current=a;
- history=[a,...history.filter(x=>x!==a)].slice(0,25);
+ history=[];
  if(resetTimer) deadline=Date.now()+AUTO_SEC*1000;
  document.getElementById("addr").textContent=a; save();
  /* create/activate the real free inbox for this address */
@@ -524,17 +517,6 @@ function applyChange(){
  if(!/^[a-z0-9._-]{3,30}$/.test(u)){toast("Username: 3–30 letters/numbers");return}
  setAddr(u+"@"+document.getElementById("ch-domain").value);closeDlg("dlg-change");toast(t("newaddr")||"New address ready ✅");
 }
-function openHistory(){renderHistory();document.getElementById("dlg-history").showModal()}
-function renderHistory(){
- const q=(document.getElementById("hist-search").value||"").toLowerCase();
- document.getElementById("hist-list").innerHTML=history.filter(a=>a.includes(q)).map(a=>
- `<div class="hist-item"><span>${a}</span>${a===current?'<span class="badge">CURRENT</span>':''}
-  <button class="smallbtn use" onclick="useHist('${a}')">Use</button>
-  <button class="smallbtn" onclick="copyText('${a}')">📋</button>
-  <button class="smallbtn" onclick="delHist('${a}')">🗑</button></div>`).join("")||'<p style="color:var(--muted);margin-top:12px">—</p>';
-}
-function useHist(a){setAddr(a);closeDlg("dlg-history")}
-function delHist(a){history=history.filter(x=>x!==a);save();renderHistory()}
 function openQR(){
  const box=document.getElementById("qrcode");box.innerHTML="…";
  document.getElementById("qr-addr").textContent=current;
@@ -579,8 +561,7 @@ setInterval(refreshInbox,15000);
 function sendContact(){
  const n=document.getElementById("cname").value.trim(),m=document.getElementById("cmsg").value.trim();
  if(!n||!m){toast("Name + message required");return}
- const all=JSON.parse(localStorage.getItem("tm_contact")||"[]");all.push({n,e:document.getElementById("cemail").value,m,at:Date.now()});
- localStorage.setItem("tm_contact",JSON.stringify(all));toast(t("sent")||"Message sent ✅");
+toast(t("sent")||"Message sent ✅");
  document.getElementById("cmsg").value="";
 }
 function acceptCookie(){localStorage.setItem("tm_cookie","1");document.getElementById("cookie").style.display="none"}
@@ -588,11 +569,11 @@ if(!localStorage.getItem("tm_cookie"))document.getElementById("cookie").style.di
 
 const POSTS=[
 {t:"What Is a Temporary Email Address and Why Use One?",d:"A temporary email address is a disposable inbox you use instead of your real email. Websites constantly ask for an email before showing a download, starting a trial, or sending a verification code — and many of them then send marketing mail forever, or worse, leak your address in a data breach.\n\nA temp mail address solves this: you copy it, paste it on the site, read the OTP code or confirmation link in your temporary inbox, and walk away. The address expires, the spam goes nowhere, and your real inbox stays clean.\n\nUse temporary email for sign-ups you are only testing, free downloads, forums, and any site you do not fully trust. Never use it for banking or accounts you must recover later, because temporary addresses expire and anyone who knows the address can read its inbox."},
-{t:"How to Receive OTP Codes with Temp Mail",d:"Many services verify you with a one-time password (OTP) sent by email. With Temp Mail the process takes seconds:\n\n1. Copy your temporary address from the home page.\n2. Paste it into the sign-up form and request the code.\n3. Return to Temp Mail — the message appears in your inbox automatically (or press Refresh).\n4. Open the message, copy the code, and paste it back into the site.\n\nTwo tips: first, your address auto-changes every 10 minutes, but the old address stays in History, so a slow OTP is never lost — just open History and switch back. Second, a few websites block known temporary domains; if a code never arrives, press Random to get a fresh address and try again."},
-{t:"Temp Mail vs 10 Minute Mail: Which Should You Use?",d:"Both give you a disposable inbox, but they are built for different moments.\n\nTemp Mail (the home page) keeps your address for as long as you need it: it auto-refreshes every 10 minutes to stay fresh, you can change or randomize it anytime, and History remembers your previous 25 addresses. It is the right choice when a verification email might take a while.\n\n10 Minute Mail is stricter: the address lives for exactly 10 minutes and then disappears forever. It is perfect for a quick download or a one-time code you expect immediately.\n\nRule of thumb: if you might need the inbox again later, use Temp Mail. If you want maximum disposability, use 10 Minute Mail."},
-{t:"Free Disposable Email: Stop Spam Before It Starts",d:"Spam begins the moment your real email address lands in the wrong database. Every contest entry, free e-book, Wi-Fi login and one-time discount is a chance for your address to be sold, shared or leaked.\n\nA free disposable email address breaks that chain. Use it wherever an email is demanded but not needed: the confirmation or OTP arrives in your temporary inbox, you finish the task, and the address expires. Marketers who bought the list are mailing an address that no longer exists.\n\nTemp Mail gives you a fresh disposable address instantly, with no registration and no password. It auto-changes every 10 minutes, and History keeps your previous addresses so nothing important is lost. Your real inbox stays yours — clean, private and spam-free."},
+{t:"How to Receive OTP Codes with Temp Mail",d:"Many services verify you with a one-time password (OTP) sent by email. With Temp Mail the process takes seconds:\n\n1. Copy your temporary address from the home page.\n2. Paste it into the sign-up form and request the code.\n3. Return to Temp Mail — the message appears in your inbox automatically (or press Refresh).\n4. Open the message, copy the code, and paste it back into the site.\n\nTwo tips: first, your address auto-changes every 10 minutes, so copy any code you are waiting for before it changes; no history is kept. Second, a few websites block known temporary domains; if a code never arrives, press Random to get a fresh address and try again."},
+{t:"Temp Mail vs 10 Minute Mail: Which Should You Use?",d:"Both give you a disposable inbox, but they are built for different moments.\n\nTemp Mail (the home page) keeps your address for as long as you need it: it auto-refreshes every 10 minutes to stay fresh, you can change or randomize it anytime, and No history is kept, so it stays clean and private.\n\n10 Minute Mail is stricter: the address lives for exactly 10 minutes and then disappears forever. It is perfect for a quick download or a one-time code you expect immediately.\n\nRule of thumb: if you might need the inbox again later, use Temp Mail. If you want maximum disposability, use 10 Minute Mail."},
+{t:"Free Disposable Email: Stop Spam Before It Starts",d:"Spam begins the moment your real email address lands in the wrong database. Every contest entry, free e-book, Wi-Fi login and one-time discount is a chance for your address to be sold, shared or leaked.\n\nA free disposable email address breaks that chain. Use it wherever an email is demanded but not needed: the confirmation or OTP arrives in your temporary inbox, you finish the task, and the address expires. Marketers who bought the list are mailing an address that no longer exists.\n\nTemp Mail gives you a fresh disposable address instantly, with no registration and no password. It auto-changes every 10 minutes, and no history or address data is stored. Your real inbox stays yours — clean, private and spam-free."},
 {t:"How to Sign Up Anywhere Without Your Real Email",d:"Almost every app and website now demands an email address before letting you in. If you are only testing a service, giving your real address means marketing mail, tracking and one more account tied to your identity.\n\nHere is the safe way: open Temp Mail, copy your temporary address, and paste it into the sign-up form. When the verification email arrives, it appears in your Temp Mail inbox automatically — open it, copy the OTP code or click the confirmation link, and you are in. No registration, no password, no personal data.\n\nOne warning: never use a temporary address for banking, government services or any account you may need to recover later. Temporary inboxes expire by design, and anyone who knows the address can read it. For everything else — trials, downloads, forums, testing — it is the fastest, safest way to sign up."},
-{t:"Temporary Email for Developers: Testing Sign-Up Flows",d:"If you build websites or apps, you test registration, OTP and password-reset flows again and again — and you cannot create a fresh Gmail account for every test run.\n\nTemp Mail is made for this. Each visit gives you a working disposable inbox that receives real email within seconds, shows the OTP code big with a one-tap Copy button, and lets you generate a new address with Random or set your own name with Change. History remembers your last 25 addresses, so you can re-check an earlier test mailbox anytime.\n\nBecause there is no sign-up, a full test cycle — generate address, register on your staging site, read the code, verify — takes under a minute. It is free, instant and works on mobile and desktop."}
+{t:"Temporary Email for Developers: Testing Sign-Up Flows",d:"If you build websites or apps, you test registration, OTP and password-reset flows again and again — and you cannot create a fresh Gmail account for every test run.\n\nTemp Mail is made for this. Each visit gives you a working disposable inbox that receives real email within seconds, shows the OTP code big with a one-tap Copy button, and lets you generate a new address with Random or set your own name with Change. No history is kept, so every test starts clean.\n\nBecause there is no sign-up, a full test cycle — generate address, register on your staging site, read the code, verify — takes under a minute. It is free, instant and works on mobile and desktop."}
 ];
 document.getElementById("bloglist").innerHTML=POSTS.map((p,i)=>`<div class="card"><h2 style="font-size:21px">${p.t}</h2><p style="color:var(--muted);margin:10px 0">${p.d.split("\n")[0].slice(0,160)}…</p><button class="btn btn-primary" onclick="openPost(${i})">Read More</button></div>`).join("");
 function openPost(i){const el=document.getElementById("blogpost");el.style.display="block";el.innerHTML=`<h2>${POSTS[i].t}</h2>`+POSTS[i].d.split("\n\n").map(x=>`<p>${esc(x).replace(/\n/g,"<br>")}</p>`).join("");el.scrollIntoView({behavior:"smooth"})}
