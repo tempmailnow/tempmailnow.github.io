@@ -293,6 +293,12 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
 #langsel{max-width:118px}
 @media(max-width:1080px){.nav{flex-wrap:wrap;justify-content:center}.nav nav{margin-inline-start:0;flex-wrap:wrap;justify-content:center}}
 @keyframes spin{to{transform:rotate(360deg)}}
+
+.inbox-card{position:relative;border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,var(--brand),var(--accent),#22c55e) border-box;border-radius:28px;box-shadow:0 24px 60px rgba(80,40,160,.20);overflow:hidden}
+.inbox-card::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:linear-gradient(90deg,var(--brand),var(--accent),#22c55e)}
+.inboxhead h2{font-size:26px}
+#inbox .empty{padding:44px 20px;border:2px dashed color-mix(in srgb,var(--brand) 35%,var(--border));border-radius:22px;background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 8%,var(--card)),var(--card));text-align:center}
+#inbox .empty .big{font-size:58px;filter:drop-shadow(0 12px 20px rgba(80,40,160,.28))}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Temp Mail — Free Disposable Temporary Email","applicationCategory":"UtilitiesApplication","operatingSystem":"Web, Android, Windows","url":"https://tempmailnow.github.io/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free disposable temporary email with human-name addresses, real OTP inbox, auto-change every 10 minutes, two free domains, 22 languages, no history.","featureList":"Instant address, OTP inbox, verification links, auto-change 10 minutes, Random/Change/Delete, QR code, 10 Minute Mail, 22 languages, mobile app, PC software, dark mode, no history"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://tempmailnow.github.io/#website", "url": "https://tempmailnow.github.io/", "name": "Temp Mail", "alternateName": "Temp Mail \u2014 Free Disposable Temporary Email", "inLanguage": "en", "publisher": {"@id": "https://tempmailnow.github.io/#org"}}, {"@type": "Organization", "@id": "https://tempmailnow.github.io/#org", "name": "Temp Mail", "url": "https://tempmailnow.github.io/", "logo": "https://tempmailnow.github.io/images/og-default.png", "sameAs": ["https://github.com/tempmailnow/tempmailnow.github.io"]}]}</script>
@@ -346,7 +352,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
 
 <div class="adslot">Advertisement</div>
 
-<div class="card">
+<div class="card inbox-card">
 <div class="inboxhead"><span class="dot"></span><h2 data-i="inbox">Messages</h2>
 <button class="btn btn-primary" onclick="refreshInbox()" data-i="refresh">↻ Refresh</button></div>
 <div id="inbox"><div class="empty"><div class="big">📭</div><p data-i="empty">No messages yet. Your inbox refreshes automatically.</p></div></div>
