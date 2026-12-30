@@ -410,7 +410,7 @@ img,svg,video{max-width:100%}
 <a href="#" onclick="show('terms');return false">Terms</a>
 <a href="#" onclick="show('disclaimer');return false">Disclaimer</a>
 </nav>
-<div>© <span id="yr"></span> Temp Mail — Free Disposable Temporary Email · Inbox powered by <a href="https://1sec.email" target="_blank" rel="noopener">1sec.email</a></div>
+<div>© <span id="yr"></span> Temp Mail — Free Disposable Temporary Email · Inbox powered by <a href="https://1sec.email" target="_blank" rel="noopener">1sec.email</a> &amp; <a href="https://maildrop.cc" target="_blank" rel="noopener">maildrop.cc</a></div>
 </footer>
 
 <dialog id="dlg-change"><div class="dlg">
@@ -448,7 +448,7 @@ img,svg,video{max-width:100%}
    Endpoints expected: GET /inbox?address=<addr> -> [{from,subject,body,date}]
 */
 const MAIL_API = "https://1sec.email/api/v1"; /* free inbox API, CORS open, no key */
-const DOMAINS = ["1sec.email"];
+const DOMAINS = ["1sec.email","maildrop.cc"];
 const TEN_MIN = 600; const AUTO_SEC = 600; // home address auto-changes every 10 minutes (Ali confirmed 30 Dec)
 let lang = localStorage.getItem("tm_lang") || "en";
 let current = localStorage.getItem("tm_addr") || "";
@@ -481,7 +481,7 @@ if(localStorage.getItem("tm_dark")){document.body.classList.add("dark");document
 const NICE_A=["happy","bright","golden","silver","blue","green","royal","swift","brave","calm","fresh","lucky","magic","noble","proud","quick","smart","solar","urban","vivid","amber","coral","crystal","diamond","emerald","gentle","honest","ivory","jade","kind","lunar","merry","ocean","pearl","ruby","silent","solar","sunny","velvet","violet","winter","young","zesty","active","bold","clever","dream","eager","fancy","glory","honey","ideal","jolly","keen","lively","mighty","neat","opal","prime","quiet","rapid","shiny","tender","ultra","vast","warm","wise","zeal"];
 const NICE_B=["tiger","eagle","river","falcon","lion","panda","wolf","hawk","bear","fox","deer","horse","cobra","shark","whale","zebra","koala","lynx","otter","raven","viper","bison","camel","dolphin","elephant","flamingo","giraffe","heron","ibex","jaguar","kestrel","leopard","moose","narwhal","ocelot","penguin","quail","rhino","stallion","turtle","unicorn","vulture","walrus","yak","badger","cheetah","dragon","elk","ferret","gorilla","hyena","iguana","jackal","kiwi","lemur","marmot","newt","osprey","puma","quokka","raccoon","sable","tapir","urchin","vole","wombat","xerus","yellowbird","zorilla"];
 function randUser(){const a=NICE_A[Math.floor(Math.random()*NICE_A.length)],b=NICE_B[Math.floor(Math.random()*NICE_B.length)],n=Math.floor(100+Math.random()*900);return a+"."+b+n}
-function makeAddr(){return randUser()+"@"+DOMAINS[Math.floor(Math.random()*DOMAINS.length)]}
+function makeAddr(){return randUser()+"@"+DOMAINS[0]}
 function save(){localStorage.setItem("tm_addr",current);localStorage.setItem("tm_history",JSON.stringify(history.slice(0,25)));localStorage.setItem("tm_deadline",deadline)}
 function setAddr(a,resetTimer=true){
  current=a;
@@ -489,7 +489,7 @@ function setAddr(a,resetTimer=true){
  if(resetTimer) deadline=Date.now()+AUTO_SEC*1000;
  document.getElementById("addr").textContent=a; save();
  /* create/activate the real free inbox for this address */
- fetch(MAIL_API+"/mailbox",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prefix:a.split("@")[0]})}).catch(()=>{});
+ if(a.endsWith("@1sec.email"))fetch(MAIL_API+"/mailbox",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prefix:a.split("@")[0]})}).catch(()=>{});
  refreshInbox();
 }
 function randomAddr(){setAddr(makeAddr());toast(t("newaddr")||"New address ready ✅")}
@@ -549,9 +549,17 @@ async function refreshInbox(){
  const box=document.getElementById("inbox");
  if(!current)return;
  try{
-  const r=await fetch(MAIL_API+"/mailbox/"+encodeURIComponent(current)+"/messages?includeHtml=false");
-  const data=await r.json();
-  const msgs=data.messages||data||[];
+  let msgs=[];
+  if(current.endsWith("@maildrop.cc")){
+   const mb=current.split("@")[0];
+   const gql=async q=>{const rr=await fetch("https://api.maildrop.cc/graphql",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({query:q})});return (await rr.json()).data};
+   const list=(await gql(`query { inbox(mailbox: "${mb}") { id headerfrom subject date } }`)).inbox||[];
+   msgs=await Promise.all(list.slice(0,10).map(async m=>{try{const full=(await gql(`query { message(mailbox: "${mb}", id: "${m.id}") { data } }`)).message;const txt=String((full&&full.data)||"").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();return{from:m.headerfrom,subject:m.subject,date:m.date,text:txt}}catch(e){return{from:m.headerfrom,subject:m.subject,date:m.date,text:""}}}));
+  }else{
+   const r=await fetch(MAIL_API+"/mailbox/"+encodeURIComponent(current)+"/messages?includeHtml=false");
+   const data=await r.json();
+   msgs=data.messages||data||[];
+  }
   if(!msgs.length){box.innerHTML='<div class="empty"><div class="big">📭</div><p>'+(t("empty")||"No messages yet. Your inbox refreshes automatically.")+'</p></div>';return}
   box.innerHTML=msgs.map(m=>{
    const rawBody=String(m.text||m.body||m.snippet||"");
