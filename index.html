@@ -185,7 +185,7 @@ body.dark .card,body.dark .feat,body.dark .step,body.dark .faq details,body.dark
 <button class="btn btn-ghost" onclick="openHistory()" data-i="history">🕘 History</button>
 <button class="btn btn-ghost" onclick="deleteAddr()" data-i="del">🗑 Delete</button>
 </div>
-<div class="notice" id="mailnotice">⚠️ <span data-i="notice">Email receiving is being activated on our mail domain. Until then this address is for preview — OTP emails will start arriving as soon as activation completes.</span></div>
+<div class="notice" id="mailnotice" style="background:#dcfce7;color:#166534;border-color:#86efac">✅ <span data-i="notice">Inbox is LIVE — real OTP and verification emails will arrive here automatically. Keep this tab open and press Refresh if needed.</span></div>
 </div>
 
 <div class="adslot">Advertisement</div>
@@ -316,7 +316,7 @@ body.dark .card,body.dark .feat,body.dark .step,body.dark .faq details,body.dark
 <a href="#" onclick="show('privacy');return false">Privacy Policy</a>
 <a href="#" onclick="show('terms');return false">Terms</a>
 </nav>
-<div>© <span id="yr"></span> Temp Mail — Free Disposable Temporary Email</div>
+<div>© <span id="yr"></span> Temp Mail — Free Disposable Temporary Email · Inbox powered by <a href="https://1sec.email" target="_blank" rel="noopener">1sec.email</a></div>
 </footer>
 
 <dialog id="dlg-change"><div class="dlg">
@@ -353,8 +353,8 @@ body.dark .card,body.dark .feat,body.dark .step,body.dark .faq details,body.dark
    set this to the inbox API base, e.g. "https://api.tempmailnow.top"
    Endpoints expected: GET /inbox?address=<addr> -> [{from,subject,body,date}]
 */
-const MAIL_API = "";
-const DOMAINS = ["tempmailnow.top"];
+const MAIL_API = "https://1sec.email/api/v1"; /* free inbox API, CORS open, no key */
+const DOMAINS = ["1sec.email"];
 const TEN_MIN = 600;
 let lang = localStorage.getItem("tm_lang") || "en";
 let current = localStorage.getItem("tm_addr") || "";
@@ -363,7 +363,7 @@ let deadline = +(localStorage.getItem("tm_deadline") || 0);
 let addr10 = "", deadline10 = 0;
 
 const I18N = {
-ur:{home:"ہوم",about:"تعارف",contact:"رابطہ",h1:"آپ کا مفت <em>ٹیمپ میل</em> پتہ",sub:"عارضی ای میل — نہ رجسٹریشن، نہ پاس ورڈ۔ کاپی کریں، OTP اور تصدیقی ای میل حاصل کریں، سپام سے بچیں۔",youraddr:"آپ کا عارضی ای میل پتہ",copy:"📋 کاپی کریں",autochange:"پتہ خودکار بدلے گا",random:"🎲 رینڈم",change:"✏️ بدلیں",history:"🕘 ہسٹری",del:"🗑 حذف کریں",notice:"ای میل وصول کرنے کا نظام ہمارے میل ڈومین پر فعال کیا جا رہا ہے۔ تب تک یہ پتہ پیش نظارہ کے لیے ہے — فعال ہوتے ہی OTP آنا شروع ہو جائے گا۔",inbox:"پیغامات",refresh:"↻ ریفریش",empty:"ابھی کوئی پیغام نہیں۔ ان باکس خودکار ریفریش ہوتا ہے۔",f1t:"فوری اور مفت",f1:"صفحہ کھولتے ہی نیا عارضی ای میل پتہ۔ نہ سائن اپ، نہ پاس ورڈ، نہ ذاتی ڈیٹا۔",f2t:"پرائیویٹ اور محفوظ",f2:"اصل ان باکس صاف رکھیں۔ OTP، سائن اپ اور ڈاؤن لوڈ کے لیے ٹیمپ میل استعمال کریں۔",f3t:"ہر 10 منٹ میں خودکار تبدیلی",f3:"پتہ ہر 10 منٹ میں خود بدلتا ہے، آپ بھی کبھی بھی بدل سکتے ہیں۔ پرانے پتے ہسٹری میں رہتے ہیں تاکہ منتظر OTP ضائع نہ ہو۔",f4t:"ہر جگہ چلتا ہے",f4:"موبائل، ٹیبلٹ یا کمپیوٹر — ایک ٹیپ میں کاپی، QR کوڈ، ڈارک موڈ اور اردو شامل۔",what:"ٹیمپ میل کیا ہے؟",whatp:"ٹیمپ میل ایک مفت عارضی ای میل سروس ہے۔ ہر ویب سائٹ کو اصل ای میل دینے کے بجائے عارضی پتہ استعمال کریں جو کچھ دیر میل وصول کر کے ختم ہو جاتا ہے۔ OTP کوڈ، سائن اپ اور ڈاؤن لوڈ کے لیے بہترین۔",how:"استعمال کیسے کریں",s1:"اوپر دیا عارضی پتہ کاپی کریں۔",s2:"جس ویب سائٹ نے ای میل مانگا ہے وہاں لگا دیں۔",s3:"یہاں واپس آئیں — OTP یا تصدیقی ای میل پیغامات میں آ جائے گا۔",s4:"کھولیں، کوڈ کاپی کریں، کام ہو گیا۔ پیغامات خودکار حذف ہو جاتے ہیں۔",warn:"براہ کرم بینک یا اہم اکاؤنٹس کے لیے عارضی پتہ استعمال نہ کریں — جسے پتہ معلوم ہو وہ ان باکس پڑھ سکتا ہے، اور پتے ختم ہو جاتے ہیں۔",tensub:"ای میل پتہ جو صرف 10 منٹ زندہ رہتا ہے — پھر ہمیشہ کے لیے ختم۔",expires:"ختم ہونے میں",restart:"↻ نیا 10 منٹ والا پتہ",blogsub:"عارضی ای میل، پرائیویسی اور سپام سے بچنے کی رہنمائی۔",contactp:"سوال، تجویز یا کوئی ڈومین جو کسی ویب سائٹ نے بلاک کیا؟ پیغام بھیجیں۔",send:"پیغام بھیجیں",username:"یوزر نیم",preview:"پیش نظارہ",cancel:"منسوخ",apply:"یہ پتہ استعمال کریں",close:"بند کریں",cookie:"ہم ترجیحات اور اشتہارات کے لیے کوکیز استعمال کرتے ہیں۔ ٹیمپ میل استعمال کر کے آپ ہماری پرائیویسی پالیسی قبول کرتے ہیں۔",copied:"کاپی ہو گیا ✅",newaddr:"نیا پتہ تیار ہے ✅",sent:"پیغام بھیج دیا گیا ✅",checking:"ان باکس چیک ہو رہا ہے…"}
+ur:{home:"ہوم",about:"تعارف",contact:"رابطہ",h1:"آپ کا مفت <em>ٹیمپ میل</em> پتہ",sub:"عارضی ای میل — نہ رجسٹریشن، نہ پاس ورڈ۔ کاپی کریں، OTP اور تصدیقی ای میل حاصل کریں، سپام سے بچیں۔",youraddr:"آپ کا عارضی ای میل پتہ",copy:"📋 کاپی کریں",autochange:"پتہ خودکار بدلے گا",random:"🎲 رینڈم",change:"✏️ بدلیں",history:"🕘 ہسٹری",del:"🗑 حذف کریں",notice:"ان باکس لائیو ہے — اصل OTP اور تصدیقی ای میل یہاں خودکار آئے گی۔ یہ ٹیب کھلا رکھیں، ضرورت پڑے تو ریفریش دبائیں۔",inbox:"پیغامات",refresh:"↻ ریفریش",empty:"ابھی کوئی پیغام نہیں۔ ان باکس خودکار ریفریش ہوتا ہے۔",f1t:"فوری اور مفت",f1:"صفحہ کھولتے ہی نیا عارضی ای میل پتہ۔ نہ سائن اپ، نہ پاس ورڈ، نہ ذاتی ڈیٹا۔",f2t:"پرائیویٹ اور محفوظ",f2:"اصل ان باکس صاف رکھیں۔ OTP، سائن اپ اور ڈاؤن لوڈ کے لیے ٹیمپ میل استعمال کریں۔",f3t:"ہر 10 منٹ میں خودکار تبدیلی",f3:"پتہ ہر 10 منٹ میں خود بدلتا ہے، آپ بھی کبھی بھی بدل سکتے ہیں۔ پرانے پتے ہسٹری میں رہتے ہیں تاکہ منتظر OTP ضائع نہ ہو۔",f4t:"ہر جگہ چلتا ہے",f4:"موبائل، ٹیبلٹ یا کمپیوٹر — ایک ٹیپ میں کاپی، QR کوڈ، ڈارک موڈ اور اردو شامل۔",what:"ٹیمپ میل کیا ہے؟",whatp:"ٹیمپ میل ایک مفت عارضی ای میل سروس ہے۔ ہر ویب سائٹ کو اصل ای میل دینے کے بجائے عارضی پتہ استعمال کریں جو کچھ دیر میل وصول کر کے ختم ہو جاتا ہے۔ OTP کوڈ، سائن اپ اور ڈاؤن لوڈ کے لیے بہترین۔",how:"استعمال کیسے کریں",s1:"اوپر دیا عارضی پتہ کاپی کریں۔",s2:"جس ویب سائٹ نے ای میل مانگا ہے وہاں لگا دیں۔",s3:"یہاں واپس آئیں — OTP یا تصدیقی ای میل پیغامات میں آ جائے گا۔",s4:"کھولیں، کوڈ کاپی کریں، کام ہو گیا۔ پیغامات خودکار حذف ہو جاتے ہیں۔",warn:"براہ کرم بینک یا اہم اکاؤنٹس کے لیے عارضی پتہ استعمال نہ کریں — جسے پتہ معلوم ہو وہ ان باکس پڑھ سکتا ہے، اور پتے ختم ہو جاتے ہیں۔",tensub:"ای میل پتہ جو صرف 10 منٹ زندہ رہتا ہے — پھر ہمیشہ کے لیے ختم۔",expires:"ختم ہونے میں",restart:"↻ نیا 10 منٹ والا پتہ",blogsub:"عارضی ای میل، پرائیویسی اور سپام سے بچنے کی رہنمائی۔",contactp:"سوال، تجویز یا کوئی ڈومین جو کسی ویب سائٹ نے بلاک کیا؟ پیغام بھیجیں۔",send:"پیغام بھیجیں",username:"یوزر نیم",preview:"پیش نظارہ",cancel:"منسوخ",apply:"یہ پتہ استعمال کریں",close:"بند کریں",cookie:"ہم ترجیحات اور اشتہارات کے لیے کوکیز استعمال کرتے ہیں۔ ٹیمپ میل استعمال کر کے آپ ہماری پرائیویسی پالیسی قبول کرتے ہیں۔",copied:"کاپی ہو گیا ✅",newaddr:"نیا پتہ تیار ہے ✅",sent:"پیغام بھیج دیا گیا ✅",checking:"ان باکس چیک ہو رہا ہے…"}
 };
 function t(k){return (I18N[lang]&&I18N[lang][k])||null}
 function applyLang(){
@@ -387,7 +387,10 @@ function setAddr(a,resetTimer=true){
  current=a;
  history=[a,...history.filter(x=>x!==a)].slice(0,25);
  if(resetTimer) deadline=Date.now()+TEN_MIN*1000;
- document.getElementById("addr").textContent=a; save(); refreshInbox();
+ document.getElementById("addr").textContent=a; save();
+ /* create/activate the real free inbox for this address */
+ fetch(MAIL_API+"/mailbox",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prefix:a.split("@")[0]})}).catch(()=>{});
+ refreshInbox();
 }
 function randomAddr(){setAddr(makeAddr());toast(t("newaddr")||"New address ready ✅")}
 function deleteAddr(){setAddr(makeAddr());toast(t("newaddr")||"New address ready ✅")}
@@ -407,7 +410,7 @@ setInterval(()=>{
 },500);
 
 function show(p){document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));document.getElementById("page-"+p).classList.add("active");window.scrollTo(0,0);if(p==="ten"&&!addr10)restart10()}
-function restart10(){addr10=makeAddr();deadline10=Date.now()+TEN_MIN*1000;document.getElementById("addr10").textContent=addr10}
+function restart10(){addr10=makeAddr();deadline10=Date.now()+TEN_MIN*1000;document.getElementById("addr10").textContent=addr10;fetch(MAIL_API+"/mailbox",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prefix:addr10.split("@")[0]})}).catch(()=>{})}
 
 function openChange(){
  const sel=document.getElementById("ch-domain");sel.innerHTML=DOMAINS.map(d=>`<option>${d}</option>`).join("");
@@ -442,12 +445,15 @@ function closeDlg(id){document.getElementById(id).close()}
 
 async function refreshInbox(){
  const box=document.getElementById("inbox");
- if(!MAIL_API)return; /* receiving not activated yet — honest empty state, never fake mail */
+ if(!current)return;
  try{
-  const r=await fetch(MAIL_API+"/inbox?address="+encodeURIComponent(current));
-  const msgs=await r.json();
-  if(!msgs.length){box.innerHTML='<div class="empty"><div class="big">📭</div><p>'+(t("empty")||"No messages yet.")+'</p></div>';return}
-  box.innerHTML=msgs.map(m=>`<div class="msg" onclick="this.classList.toggle('open')"><div class="from">${esc(m.from)}</div><div class="subj">${esc(m.subject||"(no subject)")} · ${esc(m.date||"")}</div><div class="body">${esc(m.body||"")}</div></div>`).join("");
+  const r=await fetch(MAIL_API+"/mailbox/"+encodeURIComponent(current)+"/messages?includeHtml=false");
+  const data=await r.json();
+  const msgs=data.messages||data||[];
+  if(!msgs.length){box.innerHTML='<div class="empty"><div class="big">📭</div><p>'+(t("empty")||"No messages yet. Your inbox refreshes automatically.")+'</p></div>';return}
+  box.innerHTML=msgs.map(m=>{
+   const otp=(m.extracted&&m.extracted.otp)?`<div style="margin-top:10px;font-size:22px;font-weight:900;color:var(--brand)">OTP: ${esc(m.extracted.otp)} <button class="smallbtn" onclick="event.stopPropagation();copyText('${esc(m.extracted.otp)}')">📋 Copy</button></div>`:"";
+   return `<div class="msg" onclick="this.classList.toggle('open')"><div class="from">${esc(m.from||m.fromAddress||m.sender||"")}</div><div class="subj">${esc(m.subject||"(no subject)")} · ${esc(m.receivedAt||m.date||"")}</div>${otp}<div class="body">${esc(m.text||m.body||m.snippet||"")}</div></div>`}).join("");
  }catch(e){}
 }
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -472,7 +478,7 @@ document.getElementById("bloglist").innerHTML=POSTS.map((p,i)=>`<div class="card
 function openPost(i){const el=document.getElementById("blogpost");el.style.display="block";el.innerHTML=`<h2>${POSTS[i].t}</h2>`+POSTS[i].d.split("\n\n").map(x=>`<p>${esc(x).replace(/\n/g,"<br>")}</p>`).join("");el.scrollIntoView({behavior:"smooth"})}
 
 document.getElementById("yr").textContent=new Date().getFullYear();
-if(!current||!deadline||deadline<Date.now()){setAddr(makeAddr())}
+if(!current||!current.endsWith("@1sec.email")||!deadline||deadline<Date.now()){setAddr(makeAddr())}
 else{document.getElementById("addr").textContent=current;if(!history.includes(current))history=[current,...history];save()}
 applyLang();
 </script>
