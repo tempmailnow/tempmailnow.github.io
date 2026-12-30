@@ -1,4 +1,14 @@
-# ✉️ Temp Mail — Free Disposable Temporary Email
+<p align="center"><img src="images/logo.png" alt="TempMailNow logo" width="320"></p>
+
+<h1 align="center">TempMailNow — Free Disposable Temporary Email</h1>
+
+<p align="center"><b>Instant human-name temporary email · Real OTP inbox · Auto-change every 10 minutes · No history · 22 languages</b></p>
+
+<p align="center">
+<a href="https://tempmailnow.github.io/"><b>🌐 Open Website</b></a> ·
+<a href="https://github.com/tempmailnow/tempmailnow.github.io/releases/download/v1.1.0/TempMail-Setup.exe"><b>💻 Download PC Software</b></a> ·
+<a href="https://tempmailnow.github.io/"><b>📱 Mobile App (Install)</b></a>
+</p>
 
 ## 🌐 Live Website — Open Here
 
