@@ -435,7 +435,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
 <div class="countdown"><span data-i="expires">Expires in</span> <b id="cd10">10:00</b></div>
 <div class="bar"><i id="bar10" style="width:100%"></i></div>
 <div class="btnrow"><button class="btn btn-primary" onclick="copyText(document.getElementById('addr10').textContent)" data-i="copy">📋 Copy</button>
-<button class="btn btn-ghost" onclick="restart10()" data-i="restart">↻ New 10-Minute Address</button></div>
+<button class="btn btn-ghost" onclick="restart10()" data-i="restart">↻ New 10-Minute Address</button><button class="btn btn-ghost" onclick="refreshInbox10()">↻ Refresh</button></div><div id="inbox10"></div>
 </div>
 <div class="card"><div class="inboxhead"><span class="dot"></span><h2 data-i="inbox">Messages</h2>
 <button class="btn btn-primary" onclick="refreshInbox()" data-i="refresh">↻ Refresh</button></div>
@@ -650,7 +650,7 @@ setInterval(()=>{
 },500);
 
 function show(p){document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));document.getElementById("page-"+p).classList.add("active");window.scrollTo(0,0);if(p==="ten"&&!addr10)restart10()}
-function restart10(){addr10=makeAddr();deadline10=Date.now()+TEN_MIN*1000;document.getElementById("addr10").textContent=addr10;fetch(MAIL_API+"/mailbox",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prefix:addr10.split("@")[0]})}).catch(()=>{})}
+let inbox10=[],refreshing10=false;function restart10(){addr10=makeAddr();deadline10=Date.now()+TEN_MIN*1000;inbox10=[];document.getElementById("addr10").textContent=addr10;fetch(MAIL_API+"/mailbox",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prefix:addr10.split("@")[0]})}).then(()=>refreshInbox10()).catch(()=>{})}async function refreshInbox10(){if(refreshing10||!addr10)return;refreshing10=true;try{const r=await fetch(MAIL_API+"/mailbox/"+encodeURIComponent(addr10)+"/messages?includeHtml=false");const d=await r.json();inbox10=d.messages||d||[];renderInbox10()}catch(e){}refreshing10=false}function renderInbox10(){const el=document.getElementById("inbox10");if(el)el.innerHTML=inbox10.length?inbox10.map(m=>"<div class=msg><b>"+esc(m.subject||"")+"</b><p>"+esc(m.text||m.body||"")+"</p></div>").join(""):"<p>No messages yet</p>"}
 
 function openChange(){
  const sel=document.getElementById("ch-domain");sel.innerHTML=DOMAINS.map(d=>`<option>${d}</option>`).join("");
